@@ -1,26 +1,34 @@
 import type { NextRequest } from "next/server";
+import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>What Is the 'Software Tax,' and How Can Enterprises Push Back on Forced Vendor Upgrades?</title>
+  <link>${SITE.url}/questions/software-tax-vendor-driven-upgrades-it-budget</link>
+  <description>Origina's October 2026 survey of 2,018 IT leaders shows 28% of software budgets ($12.9M/year) go to unchosen vendor-driven upgrades and licensing changes—and outlines 5 practical ways CXOs can push back.</description>
+  <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/software-tax-vendor-driven-upgrades-it-budget</guid>
+</item>
+<item>
   <title>Can AI Combine CRM Churn Signals with ERP Supply Delays?</title>
-  <link>https://reviewscxo.com/benchmarks/crm-erp-at-risk-accounts-v1</link>
+  <link>${SITE.url}/benchmarks/crm-erp-at-risk-accounts-v1</link>
   <description>A structured evaluation of cross-system reasoning capabilities across representative AI sales platform architectures.</description>
   <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
-  <guid>https://reviewscxo.com/benchmarks/crm-erp-at-risk-accounts-v1</guid>
+  <guid>${SITE.url}/benchmarks/crm-erp-at-risk-accounts-v1</guid>
 </item>
 <item>
   <title>Architecture &amp; Security Index 2026</title>
-  <link>https://reviewscxo.com/indexes/architecture-security-index-2026</link>
+  <link>${SITE.url}/indexes/architecture-security-index-2026</link>
   <description>12-dimension evaluation of enterprise AI platforms on architecture, security, and governance maturity.</description>
   <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
-  <guid>https://reviewscxo.com/indexes/architecture-security-index-2026</guid>
+  <guid>${SITE.url}/indexes/architecture-security-index-2026</guid>
 </item>
 <item>
   <title>ASCS Scorecard 2026</title>
-  <link>https://reviewscxo.com/indexes/ascs-scorecard-2026</link>
+  <link>${SITE.url}/indexes/ascs-scorecard-2026</link>
   <description>Composite ASCS scores for all evaluated enterprise AI sales platforms.</description>
   <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
-  <guid>https://reviewscxo.com/indexes/ascs-scorecard-2026</guid>
+  <guid>${SITE.url}/indexes/ascs-scorecard-2026</guid>
 </item>
 `;
 
@@ -29,12 +37,12 @@ export function GET(_request: NextRequest) {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Reviews CXO</title>
-    <link>https://reviewscxo.com</link>
+    <title>${SITE.name}</title>
+    <link>${SITE.url}</link>
     <description>Benchmarks, architecture analysis, and CXO insights on AI sales platforms.</description>
     <language>en-us</language>
     <lastBuildDate>${buildDate}</lastBuildDate>
-    <atom:link href="https://reviewscxo.com/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml" />
     ${RSS_ITEMS}
   </channel>
 </rss>`;

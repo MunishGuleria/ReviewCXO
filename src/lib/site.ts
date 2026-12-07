@@ -3,7 +3,7 @@ export const SITE = {
   title: "Reviews CXO — AI Enterprise Sales Research",
   description:
     "Architecture analysis, and CXO insights on AI sales platforms. Editorial research for enterprise buyers.",
-  url: "https://reviewscxo.com",
+  url: "https://www.reviewscxo.com",
   ogImage: "/og-image.png",
   email: "research@reviewscxo.com",
 } as const;

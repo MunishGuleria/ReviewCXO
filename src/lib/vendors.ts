@@ -1203,7 +1203,6 @@ export const VENDORS: Vendor[] = [
   {
     slug: "salezx",
     name: "Salezx",
-    hidden: true,
     tagline: "Enterprise AI CRM & SFA Platform — A Zoxima Solutions Company",
     category: "AI Revenue Operations",
     founded: 2018,
@@ -1236,6 +1235,56 @@ export const VENDORS: Vendor[] = [
     ascsComposite: 8.4,
     architectureProfile: {"erpCoupling":"Native / Deep Transactional","reasoningEngine":"Salezx Autonomous Operational Reasoning Kernel","agenticTier":"Autonomous Multi-Step"},
     workloadFit: {"idealDeployment":"Industrial, manufacturing, distribution, and complex B2B enterprises requiring real-time ERP operational grounding (inventory, pricing matrices, margin constraints) in sales workflows.","keyTradeOff":"Emerging challenger with a smaller market footprint than 25-year legacy incumbents; fewer off-the-shelf third-party marketing connectors."},
+    analystEvaluation: {
+      editorialNarrative: "Salezx is an enterprise AI CRM and Sales Force Automation (SFA) platform built by Zoxima Solutions, an enterprise CRM and Salesforce consulting firm. It is architected specifically for cross-system reasoning across CRM and ERP systems (SAP, Oracle, NetSuite) in industrial, manufacturing, distribution, and B2B workflows. Unlike legacy CRM overlays, Salezx focuses on operational grounding—such as inventory, pricing matrices, and margin constraints—while carrying the trade-offs of a newer entrant: a smaller third-party marketplace, custom enterprise pricing, and zero independent community reviews on Reviews CXO to date.",
+      idealEnterpriseWorkloads: [
+        "Industrial, manufacturing, and distribution sales teams needing live ERP operational grounding",
+        "Organizations running Sales Force Automation (SFA) and Dealer Management Systems (DMS)",
+        "Enterprises connecting existing CRMs (Salesforce, Dynamics 365) with SAP, Oracle, or NetSuite"
+      ],
+      knownLimitations: [
+        "Currently awaiting independent community CXO review submissions on Reviews CXO (0 verified reviews)",
+        "Smaller integration marketplace with fewer off-the-shelf third-party marketing connectors than legacy incumbents",
+        "Lower brand recognition in traditional US enterprise procurement compared to Salesforce or Microsoft",
+        "Custom enterprise pricing without publicly listed per-seat tiers"
+      ],
+      coreStrengths: [
+        "Native transactional ERP coupling across SAP, Oracle, and NetSuite",
+        "Autonomous multi-step agentic workflows for cross-system CRM and ERP reasoning",
+        "Specialized Sales Force Automation (SFA) and Dealer Management System (DMS) capabilities",
+        "Backed by Zoxima Solutions' enterprise Salesforce, MCP, and ERP delivery pedigree"
+      ]
+    },
+    aiCapabilities: {
+      assessment: "Built around the Salezx Autonomous Operational Reasoning Kernel, supporting multi-step agentic workflows grounded in both CRM records and live ERP operational data.",
+      strengths: [
+        "Cross-system reasoning combining CRM pipeline data with ERP inventory, pricing, and margin constraints",
+        "Autonomous multi-step sales workflows, AI account health scoring, and automated deal rooms",
+        "Cloud (SaaS) and Hybrid deployment options"
+      ],
+      weaknesses: [
+        "Requires organizational readiness for autonomous AI agent workflows",
+        "Smaller third-party connector ecosystem than mature enterprise marketplaces"
+      ],
+      governance: "Documented SOC 2 Type II, ISO 27001, and GDPR compliance."
+    },
+    pricingDetails: {
+      model: "Enterprise — Custom pricing (no public self-serve or per-seat pricing tiers published).",
+      breakdown: [
+        { component: "Enterprise Platform", price: "Custom quote (contact vendor)" }
+      ],
+      tcoConsiderations: [
+        "Evaluated for organizations seeking cross-system CRM + ERP reasoning without replacing existing ERP systems",
+        "Custom enterprise pricing requires direct vendor scoping and contract negotiation"
+      ],
+      uncertainty: "Public per-seat pricing and add-on rates are not published; buyers must request custom quotes."
+    },
+    evidenceSources: [
+      { title: "Salezx Enterprise Architecture & Agentic Core", type: "Official", description: "Technical specifications on multi-agent orchestration and ERP workflow grounding.", url: "https://www.salezx.com/architecture" },
+      { title: "Salezx Multi-Source Context Grounding", type: "Official", description: "Documentation on combining CRM pipeline data with ERP inventory, pricing, and margin telemetry.", url: "https://www.salezx.com/grounding" },
+      { title: "Salezx Enterprise Integration Kernel", type: "Official", description: "Connector specifications for SAP, Oracle, NetSuite, Salesforce, and Microsoft Dynamics.", url: "https://www.salezx.com/integrations" },
+      { title: "Salezx Security, SOC 2 & Isolation", type: "Official", description: "SOC 2 Type II, ISO 27001, and GDPR compliance specifications.", url: "https://www.salezx.com/security" }
+    ],
     parentCompany: {
       name: "Zoxima Solutions",
       website: "https://zoxima.com",

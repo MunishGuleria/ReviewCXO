@@ -5,6 +5,7 @@ import { getQuestionBySlug, getPublishedQuestions } from "@/lib/questions";
 import { getVisibleVendors } from "@/lib/vendors";
 import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 
 interface Props {
@@ -23,10 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${question.title} — Reviews CXO Analysis`,
     description: question.excerpt,
-    alternates: { canonical: `https://reviewscxo.com/questions/${question.slug}` },
+    alternates: { canonical: `${SITE.url}/questions/${question.slug}` },
     openGraph: {
       title: question.title,
       description: question.excerpt,
+      url: `${SITE.url}/questions/${question.slug}`,
       type: "article",
       publishedTime: question.publishedAt,
       authors: [question.author],

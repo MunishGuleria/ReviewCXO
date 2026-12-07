@@ -5,16 +5,17 @@ import { StarRating } from "@/components/ui/StarRating";
 import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getVisibleVendors } from "@/lib/vendors";
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "ASCS 2026 Platform Rankings — Top Enterprise AI Sales Engines",
   description: "Enterprise AI sales platform rankings based on the 12-dimension ASCS architecture framework. Research-based rankings for enterprise buyers.",
-  alternates: { canonical: "https://reviewscxo.com/rankings" },
+  alternates: { canonical: `${SITE.url}/rankings` },
   openGraph: {
     title: "ASCS 2026 Platform Rankings",
     description: "Enterprise AI sales platform rankings based on the 12-dimension ASCS framework.",
-    url: "https://reviewscxo.com/rankings",
+    url: `${SITE.url}/rankings`,
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "website",
@@ -29,14 +30,14 @@ export default function RankingsPage() {
     "@type": "ItemList",
     name: "ASCS 2026 Enterprise AI Sales Platform Rankings",
     description: "Enterprise AI sales platform rankings based on the 12-dimension ASCS architecture framework.",
-    url: "https://reviewscxo.com/rankings",
+    url: `${SITE.url}/rankings`,
     itemListElement: rankedVendors.slice(0, 10).map((v, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "SoftwareApplication",
         name: v.name,
-        url: `https://reviewscxo.com/vendors/${v.slug}`,
+        url: `${SITE.url}/vendors/${v.slug}`,
         aggregateRating: {
           "@type": "AggregateRating",
           ratingValue: v.rating.toString(),

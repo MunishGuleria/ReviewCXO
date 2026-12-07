@@ -2,16 +2,17 @@ import { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { VendorCard } from "@/components/ui/VendorCard";
 import { getVisibleVendors, VENDOR_CATEGORIES } from "@/lib/vendors";
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: `Enterprise AI Sales Platforms — Directory & ASCS Scores`,
   description: `Evaluations of enterprise AI platforms. Architecture analysis, ASCS scores, and integration capabilities for Salesforce, Microsoft, SAP, and more.`,
-  alternates: { canonical: "https://reviewscxo.com/vendors" },
+  alternates: { canonical: `${SITE.url}/vendors` },
   openGraph: {
     title: `Enterprise AI Sales Platforms`,
     description: `Evaluations of enterprise AI platforms with ASCS scores.`,
-    url: "https://reviewscxo.com/vendors",
+    url: `${SITE.url}/vendors`,
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "website",

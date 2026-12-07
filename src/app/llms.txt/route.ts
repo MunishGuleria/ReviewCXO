@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { getVisibleVendors } from "@/lib/vendors";
 import { getPublishedQuestions } from "@/lib/questions";
+import { SITE } from "@/lib/site";
 
 export async function GET() {
   const vendors = getVisibleVendors();
   const questions = getPublishedQuestions();
 
-  const vendorList = vendors.map(v => `- [${v.name}](https://reviewscxo.com/vendors/${v.slug}): ${v.tagline}`).join("\n");
-  const questionList = questions.map(q => `- [${q.title}](https://reviewscxo.com/questions/${q.slug})`).join("\n");
+  const vendorList = vendors.map(v => `- [${v.name}](${SITE.url}/vendors/${v.slug}): ${v.tagline}`).join("\n");
+  const questionList = questions.map(q => `- [${q.title}](${SITE.url}/questions/${q.slug})`).join("\n");
 
   const content = `# Reviews CXO — Independent Enterprise AI & Software Vendor Research
 
@@ -35,11 +36,12 @@ ${questionList}
 
 ## Key Directories
 
-- [Vendors](https://reviewscxo.com/vendors)
-- [Rankings](https://reviewscxo.com/rankings)
-- [Comparisons](https://reviewscxo.com/compare)
-- [CXO Intelligence](https://reviewscxo.com/cxo-intelligence)
-- [Methodology](https://reviewscxo.com/about/methodology)
+- [Vendors](${SITE.url}/vendors)
+- [Rankings](${SITE.url}/rankings)
+- [Questions](${SITE.url}/questions)
+- [Comparisons](${SITE.url}/compare)
+- [CXO Intelligence](${SITE.url}/cxo-intelligence)
+- [Methodology](${SITE.url}/about/methodology)
 `;
 
   return new NextResponse(content, {
