@@ -45,6 +45,16 @@ export default async function QuestionPage({ params }: Props) {
     .map((vSlug) => getVisibleVendors().find((v) => v.slug === vSlug))
     .filter(Boolean);
 
+  const isoPublishedAt = question.publishedAt.includes("T")
+    ? question.publishedAt
+    : `${question.publishedAt}T00:00:00Z`;
+
+  const plainAnswerText = question.answer
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+
   const qaSchema = {
     "@context": "https://schema.org",
     "@type": "QAPage",
@@ -52,17 +62,23 @@ export default async function QuestionPage({ params }: Props) {
       "@type": "Question",
       name: question.title,
       text: question.question,
-      dateCreated: question.publishedAt,
+      answerCount: 1,
+      dateCreated: isoPublishedAt,
       author: {
-        "@type": "Person",
+        "@type": "Organization",
         name: question.author,
+        url: SITE.url,
       },
-      answer: {
+      acceptedAnswer: {
         "@type": "Answer",
-        text: question.answer.slice(0, 500),
+        text: plainAnswerText.slice(0, 1000),
+        dateCreated: isoPublishedAt,
+        url: `${SITE.url}/questions/${question.slug}`,
+        upvoteCount: 0,
         author: {
           "@type": "Organization",
-          name: "Reviews CXO",
+          name: SITE.name,
+          url: SITE.url,
         },
       },
     },
