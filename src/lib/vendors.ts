@@ -5,7 +5,7 @@ export type EvidenceClassification =
   | "third-party-confirmed"
   | "simulated"
   | "inferred"
-  | "not tested";
+  | "not-tested";
 
 
 export interface AnalystEvaluation {
