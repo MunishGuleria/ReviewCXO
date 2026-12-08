@@ -1,4 +1,4 @@
-name: Deploy to Vercel & Submit IndexNow
+name: Submit IndexNow After Vercel Auto-Deploy
 
 on:
   push:
@@ -7,65 +7,26 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
-    name: Deploy to Vercel (CLI)
-    runs-on: ubuntu-latest
-    env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_TEAM: salezx
-      VERCEL_PROJECT: reviews-cxo
-    steps:
-      - name: Check secret
-        shell: bash
-        run: |
-          if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::VERCEL_TOKEN secret is not set"
-            exit 1
-          fi
-
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install Vercel CLI
-        run: npm install --global vercel@latest
-
-      - name: Link Vercel project
-        run: vercel link --yes --project="$VERCEL_PROJECT" --scope="$VERCEL_TEAM" --token="$VERCEL_TOKEN"
-
-      - name: Pull Vercel production settings and env vars
-        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-
-      - name: Build
-        run: vercel build --prod --token="$VERCEL_TOKEN"
-
-      - name: Deploy to production
-        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
-
   indexnow:
     name: Submit Sitemap URLs to IndexNow (Bing)
-    needs: deploy
     runs-on: ubuntu-latest
     env:
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || '0e6cf056edeb4ef8b01f66b19eb551c6' }}
       SITE: ${{ secrets.SITE || 'https://www.reviewscxo.com' }}
     steps:
-      - name: Wait for Vercel deployment & submit sitemap URLs
+      - name: Wait for Vercel auto-deploy & submit sitemap URLs
         shell: bash
         run: |
           set -e
           SITE="${SITE%/}"
 
           if [ -z "$INDEXNOW_KEY" ]; then
-            echo "::error::INDEXNOW_KEY secret is not set"
+            echo "::error::INDEXNOW_KEY is not set"
             exit 1
           fi
 
-          # Give Vercel time to build and publish the new deployment before fetching sitemap.xml
-          sleep 60
+          # Give Vercel's GitHub integration time to finish building and publishing
+          sleep 90
 
           # Wait up to 10 minutes (40 * 15s) for the IndexNow key file to be served
           key_ready=false
