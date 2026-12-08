@@ -113,13 +113,17 @@ export async function getApprovedSubmittedReviews() {
 }
 
 export async function getApprovedSubmittedReviewsForVendor(vendorSlugOrId: string) {
-  const { data } = await supabase
-    .from("submitted_reviews")
-    .select("*")
-    .eq("status", "approved")
-    .or(`it_company_id.eq.${vendorSlugOrId},it_company_name.eq.${vendorSlugOrId}`)
-    .order("created_at", { ascending: false });
-  return data || [];
+  try {
+    const { data } = await supabase
+      .from("submitted_reviews")
+      .select("*")
+      .eq("status", "approved")
+      .or(`it_company_id.eq.${vendorSlugOrId},it_company_name.eq.${vendorSlugOrId}`)
+      .order("created_at", { ascending: false });
+    return data || [];
+  } catch {
+    return [];
+  }
 }
 
 export async function approveSubmittedReview(id: string) {
