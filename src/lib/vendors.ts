@@ -1203,6 +1203,7 @@ export const VENDORS: Vendor[] = [
   {
     slug: "salezx",
     name: "Salezx",
+    hidden: true,
     tagline: "Enterprise AI CRM & SFA Platform — A Zoxima Solutions Company",
     category: "AI Revenue Operations",
     founded: 2018,
