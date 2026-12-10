@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 const ADMIN_EMAILS = ["harsh078976@gmail.com"];
 
@@ -90,10 +91,10 @@ export default function SignupPage() {
             </div>
             <div>
               <label className="block text-sm font-semibold text-foreground mb-1.5">Password</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
                 minLength={8}
+                autoComplete="new-password"
                 className={inputCls}
                 placeholder="At least 8 characters"
                 value={password}

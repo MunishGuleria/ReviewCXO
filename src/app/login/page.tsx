@@ -4,6 +4,7 @@ import { useState, Suspense, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 function LoginForm() {
   const router = useRouter();
@@ -64,10 +65,10 @@ function LoginForm() {
         </div>
         <div>
           <label className="block text-sm font-semibold text-foreground mb-1.5">Password</label>
-          <input
-            type="password"
+          <PasswordInput
             required
             minLength={8}
+            autoComplete="current-password"
             className={inputCls}
             placeholder="At least 8 characters"
             value={password}
