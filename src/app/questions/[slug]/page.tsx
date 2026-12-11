@@ -7,6 +7,56 @@ import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SITE } from "@/lib/site";
 import Link from "next/link";
+import type { ReactNode } from "react";
+
+function renderInlineFormatting(text: string): ReactNode[] {
+  const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return tokens.map((token, idx) => {
+    if (token.startsWith("**") && token.endsWith("**")) {
+      return (
+        <strong key={idx} className="font-semibold text-foreground">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (token.startsWith("*") && token.endsWith("*")) {
+      return (
+        <em key={idx} className="italic text-muted">
+          {token.slice(1, -1)}
+        </em>
+      );
+    }
+    return token;
+  });
+}
+
+function splitAnswerBlocks(answer: string): string[] {
+  const rawBlocks = answer.split("\n\n");
+  const blocks: string[] = [];
+
+  for (const raw of rawBlocks) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    const lines = trimmed.split("\n");
+    if ((lines[0].startsWith("## ") || lines[0].startsWith("### ")) && lines.length > 1) {
+      blocks.push(lines[0]);
+      const rest = lines.slice(1).join("\n").trim();
+      if (rest) blocks.push(rest);
+      continue;
+    }
+    const firstListIdx = lines.findIndex((l) => l.startsWith("- ") || /^\d+\.\s/.test(l));
+    if (firstListIdx > 0) {
+      const intro = lines.slice(0, firstListIdx).join("\n").trim();
+      const listPart = lines.slice(firstListIdx).join("\n").trim();
+      if (intro) blocks.push(intro);
+      if (listPart) blocks.push(listPart);
+      continue;
+    }
+    blocks.push(trimmed);
+  }
+
+  return blocks;
+}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -173,12 +223,12 @@ export default async function QuestionPage({ params }: Props) {
             <div className="h-px flex-1 bg-primary/10" />
           </div>
 
-          <div className="space-y-6">
-            {question.answer.split("\n\n").map((paragraph, i) => {
+          <div className="space-y-5">
+            {splitAnswerBlocks(question.answer).map((paragraph, i) => {
               if (paragraph.startsWith("## ")) {
                 return (
-                  <div key={i} className="border-b border-border/50 pb-3 last:border-0 last:pb-0">
-                    <h2 className="text-base font-black text-foreground tracking-tight">
+                  <div key={i} className="pt-4 first:pt-0 border-b border-border/60 pb-2.5">
+                    <h2 className="text-lg font-black text-foreground tracking-tight">
                       {paragraph.replace("## ", "")}
                     </h2>
                   </div>
@@ -186,62 +236,55 @@ export default async function QuestionPage({ params }: Props) {
               }
               if (paragraph.startsWith("### ")) {
                 return (
-                  <h3 key={i} className="text-sm font-bold text-foreground mt-6 mb-2 flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-primary" />
-                    {paragraph.replace("### ", "")}
+                  <h3 key={i} className="text-sm sm:text-base font-bold text-foreground pt-2 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                    <span>{paragraph.replace("### ", "")}</span>
                   </h3>
                 );
               }
               if (paragraph.startsWith("- ")) {
                 return (
-                  <ul key={i} className="space-y-2 my-2">
+                  <ul key={i} className="space-y-2.5 my-2 rounded-xl border border-border/60 bg-surface-alt/30 p-4">
                     {paragraph.split("\n").map((item, j) => (
-                      <li key={j} className="flex items-start gap-2.5 text-[13px] text-foreground/70 leading-relaxed">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
-                        <span>{item.replace(/^- /, "")}</span>
+                      <li key={j} className="flex items-start gap-2.5 text-sm text-foreground/80 leading-relaxed">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" />
+                        <span>{renderInlineFormatting(item.replace(/^- /, ""))}</span>
                       </li>
                     ))}
                   </ul>
                 );
               }
-              if (paragraph.match(/^\d\. /)) {
+              if (paragraph.match(/^\d+\.\s/)) {
                 return (
-                  <ol key={i} className="space-y-2 my-2">
+                  <ol key={i} className="space-y-3 my-2 rounded-xl border border-border/60 bg-surface-alt/30 p-4">
                     {paragraph.split("\n").map((item, j) => (
-                      <li key={j} className="flex items-start gap-2.5 text-[13px] text-foreground/70 leading-relaxed">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary/10 text-[10px] font-bold text-primary">
+                      <li key={j} className="flex items-start gap-3 text-sm text-foreground/80 leading-relaxed">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-[11px] font-bold text-primary">
                           {j + 1}
                         </span>
-                        <span>{item.replace(/^\d\. /, "")}</span>
+                        <span>{renderInlineFormatting(item.replace(/^\d+\.\s/, ""))}</span>
                       </li>
                     ))}
                   </ol>
                 );
               }
-              if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
+              if (paragraph.startsWith("*(") && paragraph.endsWith(")*")) {
                 return (
-                  <p key={i} className="text-sm font-bold text-foreground my-3">
-                    {paragraph.replace(/\*\*/g, "")}
+                  <p key={i} className="rounded-lg border border-border/70 bg-surface-alt/40 px-3.5 py-2.5 text-xs italic text-muted leading-relaxed">
+                    {paragraph.slice(1, -1)}
                   </p>
                 );
               }
-              if (paragraph.startsWith("**")) {
-                const parts = paragraph.split("**");
+              if (paragraph.startsWith("**") && paragraph.endsWith("**") && !paragraph.slice(2, -2).includes("**")) {
                 return (
-                  <p key={i} className="text-[13px] text-foreground/70 leading-relaxed">
-                    {parts.map((part, j) =>
-                      j % 2 === 1 ? (
-                        <strong key={j} className="font-bold text-foreground">{part}</strong>
-                      ) : (
-                        part
-                      )
-                    )}
+                  <p key={i} className="text-sm font-bold text-foreground my-2">
+                    {paragraph.slice(2, -2)}
                   </p>
                 );
               }
               return (
-                <p key={i} className="text-[13px] text-foreground/70 leading-relaxed">
-                  {paragraph}
+                <p key={i} className="text-sm sm:text-[15px] text-foreground/80 leading-relaxed">
+                  {renderInlineFormatting(paragraph)}
                 </p>
               );
             })}
