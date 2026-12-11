@@ -44,8 +44,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Comparison Not Found" };
   }
 
+  const withBrand = `${vendorA.name} vs ${vendorB.name} | Reviews CXO`;
+  const plainPair = `${vendorA.name} vs ${vendorB.name}`;
   return {
-    title: `${vendorA.name} vs ${vendorB.name} — ASCS Architecture & Benchmark Comparison (2026)`,
+    title: withBrand.length <= 60 ? { absolute: withBrand } : { absolute: plainPair },
     description: `Detailed enterprise evaluation of ${vendorA.name} (ASCS ${vendorA.ascsComposite}/10) vs ${vendorB.name} (ASCS ${vendorB.ascsComposite}/10). Benchmarks across ERP connectivity, agentic autonomy, and reasoning quality.`,
     alternates: { canonical: `https://reviewscxo.com/compare/${vendorA.slug}-vs-${vendorB.slug}` },
     openGraph: {

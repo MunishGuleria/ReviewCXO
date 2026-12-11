@@ -8,11 +8,11 @@ import { SectionCard } from "@/components/ui/SectionCard";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Community Questions — AI Sales Platform Research",
+  title: "Enterprise AI Questions & Analysis",
   description: "Answers to enterprise AI questions. Research on Salesforce, Microsoft, SAP, and AI sales platforms from Reviews CXO analysts.",
   alternates: { canonical: "https://reviewscxo.com/questions" },
   openGraph: {
-    title: "Community Questions — AI Sales Platform Research",
+    title: "Enterprise AI Questions & Analysis",
     description: "Answers to enterprise AI questions from Reviews CXO analysts.",
     url: "https://reviewscxo.com/questions",
     siteName: "Reviews CXO",

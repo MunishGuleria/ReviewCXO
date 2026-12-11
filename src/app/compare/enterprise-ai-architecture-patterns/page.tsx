@@ -4,7 +4,7 @@ import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import Link from "next/link";
 
 const metadata: Metadata = {
-  title: "Enterprise AI Architecture Patterns Compared",
+  title: "Enterprise AI Architecture Patterns",
   description: "Embedded AI vs. Bolt-on AI vs. Platform AI — which fits your needs?",
 };
 

@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "ASCS 2026 Platform Rankings — Top Enterprise AI Sales Engines",
+  title: "ASCS 2026 Enterprise AI Rankings",
   description: "Enterprise AI sales platform rankings based on the 12-dimension ASCS architecture framework. Research-based rankings for enterprise buyers.",
   alternates: { canonical: `${SITE.url}/rankings` },
   openGraph: {

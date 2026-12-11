@@ -16,13 +16,20 @@ export async function generateStaticParams() {
   return getPublishedQuestions().map((q) => ({ slug: q.slug }));
 }
 
+function toShortTitle(text: string, maxLen = 46): string {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 20 ? cut.slice(0, lastSpace) : cut).replace(/[?,.:;—-]+$/, "")}…`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const question = getQuestionBySlug(slug);
   if (!question) return {};
 
   return {
-    title: `${question.title} — Reviews CXO Analysis`,
+    title: toShortTitle(question.title),
     description: question.excerpt,
     alternates: { canonical: `${SITE.url}/questions/${question.slug}` },
     openGraph: {

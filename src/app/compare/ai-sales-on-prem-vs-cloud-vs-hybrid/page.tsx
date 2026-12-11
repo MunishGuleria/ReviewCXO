@@ -4,7 +4,7 @@ import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import Link from "next/link";
 
 const metadata: Metadata = {
-  title: "AI Sales Platforms: On-Prem vs Cloud vs Hybrid",
+  title: "On-Prem vs Cloud vs Hybrid AI",
   description: "What deployment model fits your requirements?",
 };
 

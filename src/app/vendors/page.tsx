@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: `Enterprise AI Sales Platforms — Directory & ASCS Scores`,
+  title: "Enterprise AI Platforms & ASCS Scores",
   description: `Evaluations of enterprise AI platforms. Architecture analysis, ASCS scores, and integration capabilities for Salesforce, Microsoft, SAP, and more.`,
   alternates: { canonical: `${SITE.url}/vendors` },
   openGraph: {

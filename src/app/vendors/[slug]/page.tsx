@@ -20,8 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const vendor = getVendorBySlug(slug);
   if (!vendor) return { title: "Not Found" };
+  const detailedTitle = `${vendor.name} Review & ASCS (${vendor.ascsComposite}/10)`;
+  const seoTitle =
+    detailedTitle.length <= 46
+      ? detailedTitle
+      : `${vendor.name} (${vendor.ascsComposite}/10)`;
   return {
-    title: `${vendor.name} — Reviews CXO Assessment (${vendor.ascsComposite}/10)`,
+    title: seoTitle.length <= 46 ? seoTitle : { absolute: seoTitle },
     description: `Reviews CXO assessment of ${vendor.name}: ${vendor.tagline}. Assessed ${vendor.ascsComposite}/10 on the ASCS enterprise framework.`,
     alternates: { canonical: `${SITE.url}/vendors/${vendor.slug}` },
     openGraph: {

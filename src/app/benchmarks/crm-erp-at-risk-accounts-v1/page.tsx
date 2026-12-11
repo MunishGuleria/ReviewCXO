@@ -6,7 +6,7 @@ import { CitationBlock } from "@/components/ui/CitationBlock";
 import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Can AI Combine CRM Churn Signals with ERP Supply Delays to Identify At-Risk Enterprise Accounts?",
+  title: "CRM+ERP At-Risk Accounts Benchmark",
   description: "A structured evaluation of cross-system reasoning capabilities across representative AI sales platform architectures.",
   alternates: { canonical: "https://reviewscxo.com/benchmarks/crm-erp-at-risk-accounts-v1" },
   openGraph: {

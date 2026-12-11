@@ -5,7 +5,7 @@ import { CitationBlock } from "@/components/ui/CitationBlock";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Specialized ERP-AI vs Generic CRM Copilots",
+  title: "ERP-AI vs CRM Copilots",
   description:
     "Which architecture is better for cross-system reasoning in enterprise sales?",
 };
