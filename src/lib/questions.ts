@@ -839,12 +839,18 @@ export const QUESTION_CATEGORIES = [
   "Vendor Management",
 ];
 
+function sortByNewest(items: Question[]): Question[] {
+  return [...items].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+}
+
 export function getAllQuestions(): Question[] {
-  return QUESTIONS;
+  return sortByNewest(QUESTIONS);
 }
 
 export function getPublishedQuestions(): Question[] {
-  return QUESTIONS.filter((q) => q.status === "published");
+  return sortByNewest(QUESTIONS.filter((q) => q.status === "published"));
 }
 
 export function getQuestionBySlug(slug: string): Question | undefined {
@@ -852,11 +858,15 @@ export function getQuestionBySlug(slug: string): Question | undefined {
 }
 
 export function getQuestionsByCategory(category: string): Question[] {
-  return QUESTIONS.filter((q) => q.category === category && q.status === "published");
+  return sortByNewest(
+    QUESTIONS.filter((q) => q.category === category && q.status === "published")
+  );
 }
 
 export function getQuestionsByVendor(vendorSlug: string): Question[] {
-  return QUESTIONS.filter(
-    (q) => q.relatedVendors?.includes(vendorSlug) && q.status === "published"
+  return sortByNewest(
+    QUESTIONS.filter(
+      (q) => q.relatedVendors?.includes(vendorSlug) && q.status === "published"
+    )
   );
 }
