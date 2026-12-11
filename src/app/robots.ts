@@ -15,6 +15,8 @@ export default function robots(): MetadataRoute.Robots {
           "/submit-review",
           "/submit-question",
           "/unsubscribe",
+          // Paused until primary CXO research is resumed:
+          "/cxo-intelligence/",
         ],
       },
       {

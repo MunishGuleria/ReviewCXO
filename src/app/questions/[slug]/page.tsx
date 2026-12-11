@@ -39,6 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: question.publishedAt,
       authors: [question.author],
+      ...(question.image
+        ? { images: [{ url: `${SITE.url}${question.image.src}`, alt: question.image.alt }] }
+        : {}),
     },
   };
 }
@@ -103,6 +106,22 @@ export default async function QuestionPage({ params }: Props) {
     >
       <div className="space-y-8">
         <DisclosureBanner />
+
+        {question.image && (
+          <figure className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
+            <img
+              src={question.image.src}
+              alt={question.image.alt}
+              className="w-full h-auto object-cover"
+              loading="eager"
+            />
+            {question.image.caption && (
+              <figcaption className="border-t border-border/60 px-4 py-2.5 text-[11px] text-muted">
+                {question.image.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         <section className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">

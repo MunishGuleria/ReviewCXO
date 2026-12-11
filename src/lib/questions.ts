@@ -21,6 +21,11 @@ export interface Question {
   }[];
   relatedVendors?: string[];
   relatedArticles?: string[];
+  image?: {
+    src: string;
+    alt: string;
+    caption?: string;
+  };
 }
 
 export const QUESTIONS: Question[] = [
@@ -745,6 +750,78 @@ The software tax won't disappear on its own, but it is negotiable. Teams that se
       { title: "CIO.com — Enterprise Software Tax Reporting", url: "https://www.cio.com" }
     ],
     relatedVendors: ["salesforce", "microsoft-dynamics-365", "sap-joule", "zoho-crm", "salezx"],
+    relatedArticles: []
+  },
+  {
+    id: "q13",
+    slug: "oracle-ai-backlog-664b-vs-stock-drop-oci-enterprise-strategy",
+    title: "Oracle's AI Backlog Hit $664B While Its Stock Fell 50%. Should Enterprise Buyers Bet Their Core Stack on OCI?",
+    question: "Oracle's SEC filings show remaining performance obligations surged to $664 billion as of August 31, 2026 alongside rapid cloud infrastructure growth, yet its share price fell 50% in 2026 amid heavy AI data-center capital expenditure and negative free cash flow. How should CIOs and CFOs separate stock-market volatility from vendor execution risk when deciding whether to run core ERP, CRM, and sales workflows on Oracle Cloud Infrastructure (OCI)?",
+    author: "Reviews CXO Research",
+    source: "Reviews CXO",
+    sourceUrl: "/about/methodology",
+    publishedAt: "2026-12-11",
+    excerpt: "Oracle's $664B cloud backlog and 50% stock drop reflect AI data-center capex stress—not ERP app instability. Here is how enterprise buyers can structure contracts and multicloud protections.",
+    category: "AI Strategy",
+    tags: ["Oracle", "OCI", "AI Strategy", "cloud", "ERP", "CRM", "vendor risk"],
+    status: "published",
+    image: {
+      src: "/images/oracle-2026-backlog-vs-stock.jpg",
+      alt: "Oracle in 2026: $664B contracted backlog, -50% share price, $28.5B Q1 FY2027 capex, and +11% FY2026 cloud apps revenue",
+      caption: "Sources: Oracle Form 10-Q (Q1 FY2027), Oracle FY2026 earnings release, Stock Analysis (Dec 2026), Zacks."
+    },
+    answer: `Enterprise IT buyers are looking at two very different headlines on Oracle at the same time—and both come from public numbers.
+
+*(Editorial note: This analysis is for enterprise IT procurement and architecture planning, not financial or investment advice.)*
+
+## Two Diverging Stories in the Filings
+
+### The Backlog and Cloud Growth Story
+Per Oracle's Form 10-Q for the quarter ended August 31, 2026, remaining performance obligations (RPO) climbed to **$664 billion**, up from **$455 billion** a year earlier, driven primarily by large cloud infrastructure contracts. According to Zacks, Cloud Infrastructure revenue rose **121% year over year to $7.4 billion** in the fiscal first quarter.
+
+### The Capex and Market Stress Story
+At the same time, Stock Analysis reported that Oracle shares closed at **$97.50**—down **50.0%** from its 2025 close of **$194.91**—marking its steepest annual decline since 2001. Zacks noted that quarterly capital expenditures reached **$28.5 billion** with negative **$5 billion** in free cash flow, alongside full-year CapEx expectations of roughly **$90–$95 billion**. Reuters also reported in early December 2026 that Oracle's five-year credit default swap (CDS) spreads reached a record high, reflecting higher borrowing-insurance costs.
+
+## Separating the Share Price from the Software Stack
+
+A sharp equity drawdown does not automatically translate into an operational failure for enterprise applications. Most of the capital strain sits in Oracle's debt-financed AI data-center expansion, which is heavily concentrated around mega-scale AI tenants—The Next Web reported that OpenAI committed roughly **$300 billion** to Oracle.
+
+By contrast, Oracle's applications business has remained steady. In its FY2026 results release (June 10, 2026), Oracle reported **$15.9 billion** in Cloud Applications (SaaS) revenue, up **11%**. For organizations already running Fusion ERP or NetSuite, core product continuity and switching economics have not fundamentally shifted.
+
+## Practical Due-Diligence Risks for Enterprise Buyers
+
+Rather than existential risk, CIOs and CFOs should plan for three commercial and operational pressures:
+- **Renewal and audit pressure:** Vendors funding heavy infrastructure build-outs often tighten discounting, bundling, and compliance audits at renewal.
+- **Regional capacity allocation:** When massive AI clusters dominate CapEx, enterprise buyers should confirm where standard ERP and CRM workloads sit in the priority queue for new regions and compute capacity.
+- **Customer concentration shifts:** Heavy reliance on one or two hyperscale AI buyers means any slowdown in their spending could prompt sudden shifts in Oracle's infrastructure roadmap.
+
+## Five Contract & Architecture Protections
+
+You do not have to choose between an all-in Oracle commitment and a disruptive migration. Five practical safeguards reduce downside exposure:
+1. **Lock renewal price caps and multi-year rates now:** Negotiate rate protections while Oracle is prioritizing booked backlog growth.
+2. **Write explicit exit and portability clauses:** Specify data-export formats, transition timelines, and post-termination support in the agreement.
+3. **Leverage Oracle's multicloud database options:** Because Oracle Database is available inside AWS, Azure, and Google Cloud, database standardization does not require single-cloud infrastructure lock-in.
+4. **Keep CRM and sales AI loosely coupled to ERP:** Connect sales workflows to ERP through standard APIs and integration layers so either side can evolve independently—aligning with ASCS **Data Accessibility & Openness (Dimension 7, 8%)** and **Deployment Flexibility (Dimension 10, 5%)**.
+5. **Track upcoming earnings conversion:** Stock Analysis noted Oracle's fiscal Q2 results in mid-December 2026 as a key checkpoint for whether heavy CapEx is converting into realized revenue.
+
+## The Verdict
+
+Current Oracle ERP customers have little reason to panic-switch mid-cycle, given stable Cloud Apps performance and high migration costs. Teams selecting a new core stack should evaluate OCI alongside Microsoft Azure/Dynamics 365 and SAP environments on strict commercial terms: negotiate the contract for downside protection first, and keep your architecture portable.`,
+    findings: [
+      "Oracle's Form 10-Q (Aug 31, 2026) reported $664B in remaining performance obligations, up from $455B in 2025, with Q1 FY2027 Cloud Infrastructure revenue up 121% YoY to $7.4B (Zacks)",
+      "Oracle shares fell 50.0% in 2026 to $97.50 amid $28.5B quarterly CapEx, -$5B free cash flow, and $90–$95B full-year CapEx expectations (Stock Analysis, Zacks, Reuters)",
+      "Oracle Cloud Applications (SaaS) revenue reached $15.9B (+11%) in FY2026, indicating stable core Fusion ERP and NetSuite operations",
+      "Enterprise buyers should mitigate commercial risk with renewal price caps, exit/data-portability clauses, multicloud database deployment, and loosely coupled CRM-ERP integrations"
+    ],
+    sources: [
+      { title: "Oracle Form 10-Q (Quarter Ended Aug 31, 2026) — SEC", url: "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm" },
+      { title: "Oracle Q4 and FY2026 Results Press Release (June 10, 2026)", url: "https://www.oracle.com/news/announcement/q4fy26-earnings-release-2026-06-10/" },
+      { title: "Zacks — Oracle Q1 FY2027 Cloud Contracts Analysis", url: "https://www.zacks.com/stock/news/2997597/" },
+      { title: "Stock Analysis — Oracle 2026 Share Decline & Debt Costs (Dec 2026)", url: "https://stockanalysis.com/news/oracle-worst-year-since-2001-debt-costs-record/" },
+      { title: "The Next Web — Oracle $664B Backlog & Data-Center Spend", url: "https://thenextweb.com/news/oracle-664bn-backlog-spending-ahead-of-revenue" },
+      { title: "ASCS Framework: Data Accessibility & Deployment Flexibility", url: "/about/methodology" }
+    ],
+    relatedVendors: ["microsoft-dynamics-365", "sap-joule", "salesforce"],
     relatedArticles: []
   }
 ];

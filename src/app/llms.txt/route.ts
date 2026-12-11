@@ -40,7 +40,7 @@ ${questionList}
 - [Rankings](${SITE.url}/rankings)
 - [Questions](${SITE.url}/questions)
 - [Comparisons](${SITE.url}/compare)
-- [CXO Intelligence](${SITE.url}/cxo-intelligence)
+// - [CXO Intelligence](${SITE.url}/cxo-intelligence)
 - [Methodology](${SITE.url}/about/methodology)
 `;
 

@@ -3,6 +3,13 @@ import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>Oracle's AI Backlog Hit $664B While Its Stock Fell 50%. Should Enterprise Buyers Bet Their Core Stack on OCI?</title>
+  <link>${SITE.url}/questions/oracle-ai-backlog-664b-vs-stock-drop-oci-enterprise-strategy</link>
+  <description>Oracle's $664B cloud backlog and 50% stock drop reflect AI data-center capex stress—not ERP app instability. How enterprise buyers can structure contracts and multicloud protections.</description>
+  <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/oracle-ai-backlog-664b-vs-stock-drop-oci-enterprise-strategy</guid>
+</item>
+<item>
   <title>What Is the 'Software Tax,' and How Can Enterprises Push Back on Forced Vendor Upgrades?</title>
   <link>${SITE.url}/questions/software-tax-vendor-driven-upgrades-it-budget</link>
   <description>Origina's October 2026 survey of 2,018 IT leaders shows 28% of software budgets ($12.9M/year) go to unchosen vendor-driven upgrades and licensing changes—and outlines 5 practical ways CXOs can push back.</description>

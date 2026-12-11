@@ -18,8 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/indexes`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${BASE_URL}/indexes/architecture-security-index-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 },
     { url: `${BASE_URL}/indexes/ascs-scorecard-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 },
-    { url: `${BASE_URL}/cxo-intelligence`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
-    { url: `${BASE_URL}/cxo-intelligence/state-of-ai-enterprise-sales-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 },
+    // Paused until primary CXO research is resumed:
+    // { url: `${BASE_URL}/cxo-intelligence`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
+    // { url: `${BASE_URL}/cxo-intelligence/state-of-ai-enterprise-sales-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/compare`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${BASE_URL}/compare/salezx-vs-salesforce-erp-scenarios`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 },
     { url: `${BASE_URL}/compare/salezx-vs-microsoft-data-grounding`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 },
