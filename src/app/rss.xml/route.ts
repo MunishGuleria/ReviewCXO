@@ -3,6 +3,13 @@ import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>Microsoft 365 Copilot Seat Utilization: Are Enterprises Over-Buying Seat-Based AI?</title>
+  <link>${SITE.url}/questions/microsoft-365-copilot-seat-utilization-over-buying-ai</link>
+  <description>Microsoft 365 Copilot is approaching 40M paid seats, yet 1 in 3 goes unused weekly—raising effective cost per active user by 50%.</description>
+  <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/microsoft-365-copilot-seat-utilization-over-buying-ai</guid>
+</item>
+<item>
   <title>Oracle's AI Backlog Hit $664B While Its Stock Fell 50%. Should Enterprise Buyers Bet Their Core Stack on OCI?</title>
   <link>${SITE.url}/questions/oracle-ai-backlog-664b-vs-stock-drop-oci-enterprise-strategy</link>
   <description>Oracle's $664B cloud backlog and 50% stock drop reflect AI data-center capex stress—not ERP app instability. How enterprise buyers can structure contracts and multicloud protections.</description>
