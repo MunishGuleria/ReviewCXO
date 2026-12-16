@@ -865,13 +865,13 @@ Consumption growth backs up that hybrid direction: Futurum Group reported that i
 
 1. **Track weekly active usage, not monthly:** Count an active user only if they use Copilot at least once a week, broken down by department.
 2. **Reclaim and reassign idle seats:** Pull unused licenses from low-usage teams and reallocate them to employees requesting access before buying net-new seats.
-3. **Segment licenses by role:** Assign full `$30/month` seats to roles living in Outlook, Teams, Word, and CRM workflows; route occasional users to standard Copilot Chat or metered credits.
+3. **Segment licenses by role:** Assign full $30/month seats to roles living in Outlook, Teams, Word, and CRM workflows; route occasional users to standard Copilot Chat or metered credits.
 4. **Anchor seats to repeatable workflows:** Utilization rises when Copilot is tied to specific jobs—such as weekly pipeline reviews, meeting recaps, or proposal drafting—rather than generic "AI access."
 5. **Negotiate renewal flexibility:** Request seat-swap rights, mid-term true-down clauses, or blended seat-and-credit terms at your next Enterprise Agreement renewal.
 
 ## How This Connects to Reviews CXO Evaluations
 
-In Reviews CXO's **Microsoft Copilot for Sales** assessment (**ASCS 8.7/10**), workflow integration inside Outlook and Teams and lower entry pricing (`$30/user/month`) are documented strengths—while licensing layering (M365 base + Copilot + Dynamics 365 + autonomous credits) and inconsistent real-world utilization remain key TCO trade-offs.
+In Reviews CXO's **Microsoft Copilot for Sales** assessment (**ASCS 8.7/10**), workflow integration inside Outlook and Teams and lower entry pricing ($30/user/month) are documented strengths—while licensing layering (M365 base + Copilot + Dynamics 365 + autonomous credits) and inconsistent real-world utilization remain key TCO trade-offs.
 
 ## The Bottom Line
 
