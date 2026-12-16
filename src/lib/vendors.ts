@@ -291,40 +291,118 @@ export const VENDORS: Vendor[] = [
   {
     slug: "hubspot",
     name: "HubSpot",
-    hidden: true,
-    tagline: "Free CRM + Marketing + Sales + Service — AI-Powered with Breeze",
+    tagline: "Smart CRM + Sales, Marketing & Service Hubs — Powered by Breeze AI",
     category: "CRM",
     founded: 2006,
     hq: "Cambridge, MA",
-    website: "https://hubspot.com",
+    website: "https://www.hubspot.com",
     rating: 4.4,
-    reviewCount: 11000,
-    pricing: "Free CRM → Starter $20/mo → Professional $890/mo → Enterprise $3,600/mo",
+    reviewCount: 14400,
+    pricing: "Free → Starter $15–$20/seat/mo → Professional $90–$100/seat/mo → Enterprise $150/seat/mo",
     freeTrial: true,
-    bestFor: ["Growing B2B companies", "Marketing + Sales alignment", "Teams wanting ease of use"],
+    bestFor: ["Growing B2B companies", "Marketing + Sales alignment", "Mid-market teams prioritizing fast adoption"],
     pros: [
-      "Highly-rated ease of use — minimal training required, fast onboarding",
-      "Free CRM tier makes it accessible for startups and small teams",
-      "Breeze AI generative assistant across marketing, sales, and service",
-      "Integrated marketing + sales + service platform in one place",
-      "Strong content management and inbound marketing tools",
+      "Consistently high usability scores — fast onboarding and minimal rep friction",
+      "Free CRM tier and $15–$20/seat Starter plan provide a low-friction entry point",
+      "Breeze AI assistant, Copilot, and Prospecting Agent embedded across hubs",
+      "Unified Marketing, Sales, and Service data model reduces internal sync overhead",
+      "Strong 1,500+ App Marketplace ecosystem for SaaS and inbound GTM stacks",
     ],
     cons: [
-      "Enterprise features require expensive Professional/Enterprise tiers",
-      "Limited ERP connectivity — no native integrations with SAP or Oracle",
-      "Reporting and analytics less sophisticated than enterprise platforms",
-      "Customization options more limited than Salesforce for complex workflows",
-      "Per-contact pricing on higher tiers can get expensive fast",
+      "Sharp 'Professional cliff': jumping from Starter ($15–$20/seat) to Professional ($90–$100/seat) plus $1,500 mandatory onboarding",
+      "Enterprise tier ($150/seat/mo + $3,500 onboarding) and seat-type splits (Core vs. Sales seats) escalate TCO rapidly",
+      "Limited native ERP transactional coupling — relies on middleware or third-party connectors for SAP/Oracle",
+      "Breeze AI autonomous agents consume metered HubSpot Credits (unused credits do not roll over)",
+      "Rigid annual contract, auto-renewal, and downgrade policies frequently criticized on Trustpilot",
     ],
-    features: ["Breeze AI", "Sales Hub", "Marketing Hub", "Service Hub", "Operations Hub", "CMS Hub", "Custom Reports", "Workflows", "Sequences"],
+    features: ["Breeze AI & Copilot", "Breeze Prospecting Agent", "Sales Hub", "Marketing Hub", "Service Hub", "Operations Hub", "Custom Reports", "Workflows", "Sequences"],
     integrations: ["1,500+ via App Marketplace", "Slack", "Microsoft 365", "Google Workspace", "Salesforce", "Zoom", "Shopify", "Stripe", "Zapier"],
-    certifications: ["SOC 2 Type II", "ISO 27001", "GDPR", "CCPA"],
+    certifications: ["SOC 2 Type II", "SOC 3", "ISO 27001 (AWS Infra)", "HIPAA (Enterprise w/ BAA)", "GDPR", "CCPA"],
     deployment: ["Cloud (SaaS)"],
+    analystEvaluation: {
+      editorialNarrative: "HubSpot has evolved from an inbound marketing tool into a full-suite Smart CRM and Sales Hub platform serving startups through mid-market and select enterprise teams. Across major B2B software marketplaces (G2, Capterra, Gartner Peer Insights), HubSpot averages 4.4/5 for intuitive UI, fast deployment, and unified marketing-to-sales attribution. However, buyer sentiment splits sharply on commercial flexibility: jumping from Starter ($15–$20/seat/mo) to Professional ($90–$100/seat/mo) introduces mandatory onboarding fees ($1,500–$3,500), Core vs. Sales seat gating, and metered HubSpot Credits for Breeze AI agents—while consumer/billing feedback on Trustpilot highlights rigid renewal and downgrade terms.",
+      idealEnterpriseWorkloads: [
+        "High-velocity B2B sales and marketing teams seeking unified pipeline and attribution",
+        "Mid-market organizations prioritizing rapid rep adoption over heavy custom coding",
+        "Companies standardizing inbound marketing, sales sequences, and service ticketing on one SaaS stack"
+      ],
+      knownLimitations: [
+        "Limited native transactional ERP connectivity (no deep SAP/Oracle operational grounding without middleware)",
+        "Steep price jump at Professional ($90–$100/seat) and Enterprise ($150/seat) plus mandatory $1,500–$3,500 onboarding",
+        "Breeze AI autonomous workflows consume monthly HubSpot Credits that expire without rollover",
+        "Strict annual contract and seat-downgrade terms frequently cited in billing disputes"
+      ],
+      coreStrengths: [
+        "Industry-leading ease of use and fast time-to-value compared to legacy enterprise CRMs",
+        "Unified Smart CRM data layer across Marketing, Sales, Service, and Operations Hubs",
+        "1,500+ App Marketplace integrations for modern SaaS GTM tooling",
+        "Accessible entry pricing (Free and Starter tiers) for early-stage scaling"
+      ]
+    },
+    customerSentiment: {
+      aggregateRatings: [
+        { platform: "G2 (Sales Hub)", rating: "4.4/5", reviewCount: "14,400+", notes: "Strong usability, pipeline, and workflow ratings" },
+        { platform: "Capterra (Sales Hub / CRM)", rating: "4.5/5", reviewCount: "500+", notes: "Praised for productivity and free/starter value; pricing cliff noted" },
+        { platform: "Gartner Peer Insights", rating: "4.3/5", reviewCount: "Enterprise/Mid-Market", notes: "Fast deployment vs. Salesforce; less deep custom-code flexibility" },
+        { platform: "Trustpilot", rating: "1.7/5", reviewCount: "1,000+", notes: "General brand/billing feedback; strict renewal and downgrade complaints" },
+      ],
+      positiveThemes: [
+        "Ease of use & fast adoption — minimal rep training required compared to Salesforce",
+        "Unified marketing and sales data — single source of truth for inbound-to-pipeline tracking",
+        "Workflow automation & email sequences — strong everyday sales productivity",
+        "Low-friction entry — Free CRM and Starter tier deliver immediate value for smaller teams",
+      ],
+      negativeThemes: [
+        "Pricing cliffs — steep jump to Professional/Enterprise tiers plus mandatory onboarding fees",
+        "Contract & billing rigidity — strict renewal windows and difficulty downgrading seats mid-term",
+        "Complex customization ceiling — advanced custom objects and reporting carry a steeper learning curve",
+        "Limited ERP depth — requires external ETL/middleware for deep supply-chain or finance sync",
+      ],
+      contradictions: "HubSpot averages 4.4/5 across B2B product marketplaces (G2 4.4, Capterra 4.5, Gartner 4.3) for usability and adoption, yet scores ~1.7/5 on Trustpilot due to rigid annual contracts, seat-tier jumps, and billing disputes.",
+    },
+    aiCapabilities: {
+      assessment: "Breeze AI embeds generative Copilot assistance, data enrichment, and specialized agents (such as the Breeze Prospecting Agent) across HubSpot hubs, backed by metered HubSpot Credits.",
+      strengths: [
+        "Native Breeze Copilot embedded inside contact, deal, email, and reporting workflows",
+        "Breeze Prospecting Agent and enrichment automate outbound research and sequence drafting",
+        "Predictable in-app UX without requiring external model orchestration"
+      ],
+      weaknesses: [
+        "Metered HubSpot Credit consumption (500/3,000/5,000 credits by tier; ~$0.01/extra credit, no rollover)",
+        "Advanced autonomous agents effectively require Professional or Enterprise foundations",
+        "Reasoned context is largely bounded to CRM/marketing data rather than live ERP operational telemetry"
+      ],
+      governance: "SOC 2 Type II, SOC 3, GDPR DPA with Standard Contractual Clauses, and HIPAA support on Enterprise plans with a signed BAA."
+    },
+    pricingDetails: {
+      model: "Per-seat/month (Core Seats vs. Sales Seats) across Free, Starter, Professional, and Enterprise tiers, plus mandatory onboarding fees and metered HubSpot Credits for Breeze AI.",
+      breakdown: [
+        { component: "Free CRM", price: "$0 (up to 2 users, basic tools)" },
+        { component: "Starter", price: "$15–$20/seat/month" },
+        { component: "Professional", price: "$90–$100/seat/month (+ $1,500 onboarding)" },
+        { component: "Enterprise", price: "$150/seat/month (+ $3,500 onboarding)" },
+        { component: "Breeze AI Credit Overages", price: "~$0.01/extra credit (500–5,000 included/mo)" },
+      ],
+      tcoConsiderations: [
+        "Mandatory one-time onboarding fees ($1,500 Professional; $3,500 Enterprise) add immediate Year-1 cost",
+        "Distinction between Core Seats and Sales Seats can expand licensing spend as teams scale sequences",
+        "Unused monthly HubSpot Credits do not roll over, requiring usage monitoring on AI-heavy teams",
+        "Annual contract lock-in makes mid-term seat reductions difficult",
+      ],
+      uncertainty: "Effective enterprise seat rates vary with negotiated discounts, marketing-contact volume add-ons, and Breeze AI credit consumption.",
+    },
+    evidenceSources: [
+      { title: "HubSpot Sales Hub Pricing", type: "Official", description: "2026 Sales Hub seat tiers, onboarding fees, and included limits.", url: "https://www.hubspot.com/pricing/sales", date: "2026" },
+      { title: "HubSpot Trust Center", type: "Official", description: "SOC 2 Type II, SOC 3, GDPR DPA, AWS ISO 27001, and Enterprise HIPAA documentation.", url: "https://trust.hubspot.com/", date: "2026" },
+      { title: "HubSpot Sales Hub Reviews on G2", type: "Independent", description: "4.4/5 across 14,400+ verified B2B user reviews.", url: "https://www.g2.com/products/hubspot-sales-hub/reviews", date: "Retrieved Dec 2026" },
+      { title: "HubSpot Sales Hub Reviews on Capterra", type: "Independent", description: "4.5/5 verified SMB and mid-market user reviews.", url: "https://www.capterra.com/p/152373/HubSpot-Sales-Hub/", date: "Retrieved Dec 2026" },
+      { title: "HubSpot Reviews on Trustpilot", type: "Customer", description: "Consumer and billing/contract sentiment (~1.7/5 across 1,000+ reviews).", url: "https://www.trustpilot.com/review/hubspot.com", date: "Retrieved Dec 2026" },
+    ],
     ascsScores: { "1": 5.2, "2": 9, "3": 6.5, "4": 7.8, "5": 8.5, "6": 7.4, "7": 8.4, "8": 8.8, "9": 7.6, "10": 6.8, "11": 9, "12": 9 },
     ascsEvidence: { "1": "documented", "2": "observed", "3": "documented", "4": "observed", "5": "observed", "6": "documented", "7": "observed", "8": "observed", "9": "documented", "10": "documented", "11": "observed", "12": "observed" },
     ascsComposite: 7.7,
-    architectureProfile: { "erpCoupling": "Third-Party ETL / API", "reasoningEngine": "HubSpot Breeze AI + OpenAI Commercial APIs", "agenticTier": "Deterministic Co-Pilot" },
-    workloadFit: { "idealDeployment": "High-velocity mid-market teams seeking rapid onboarding and cohesive inbound marketing-to-sales pipelines.", "keyTradeOff": "Limited native complex multi-entity ERP transactional reasoning; costs accelerate sharply at enterprise tiers." },
+    architectureProfile: { "erpCoupling": "Third-Party ETL / API", "reasoningEngine": "HubSpot Breeze AI & Copilot (HubSpot Credits)", "agenticTier": "Deterministic Co-Pilot" },
+    workloadFit: { "idealDeployment": "High-velocity mid-market teams seeking rapid onboarding and cohesive inbound marketing-to-sales pipelines.", "keyTradeOff": "Limited native complex multi-entity ERP transactional reasoning; costs accelerate sharply at Professional and Enterprise tiers." },
   },
   {
     slug: "zoho-crm",
