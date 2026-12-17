@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getVisibleVendors, getVendorBySlug, getVendorDocumentationSources } from "@/lib/vendors";
 import { getReviewsByVendor, getCxOById, CASE_STUDIES, ProjectReview, CxOProfile } from "@/lib/reviews";
+import { getQuestionsByVendor } from "@/lib/questions";
 import { getApprovedSubmittedReviewsForVendor } from "@/lib/db-queries";
 import { ASCS_DIMENSIONS, SITE } from "@/lib/site";
 
@@ -46,6 +47,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
   if (!vendor) notFound();
 
   const docSources = getVendorDocumentationSources(vendor);
+  const relatedQuestions = getQuestionsByVendor(vendor.slug);
 
   const competitors = getVisibleVendors()
     .filter((v) => v.category === vendor.category && v.slug !== vendor.slug)
@@ -503,6 +505,41 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           </div>
         </div>
       </section>
+
+      {relatedQuestions.length > 0 && (
+        <section className="w-full pb-12 sm:pb-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-sm">
+              <div className="border-b border-border pb-4 mb-6">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-primary">Research Archive</span>
+                <h2 className="text-xl font-black text-foreground mt-1">Related Analysis &amp; FAQs</h2>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {relatedQuestions.map((q) => (
+                  <Link
+                    key={q.id}
+                    href={`/questions/${q.slug}`}
+                    className="group rounded-xl border border-border bg-surface-alt/40 p-4 transition-all hover:border-primary/40 hover:bg-surface"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                        {q.category}
+                      </span>
+                      <time dateTime={q.publishedAt} className="text-[11px] text-muted">
+                        {q.publishedAt}
+                      </time>
+                    </div>
+                    <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
+                      {q.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-muted line-clamp-2">{q.excerpt}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
     </>
   );

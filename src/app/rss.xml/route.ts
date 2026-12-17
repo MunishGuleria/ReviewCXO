@@ -3,6 +3,13 @@ import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>Salesforce Agentforce ARR &amp; New MCP Agent Pricing: Should Enterprises Lock In?</title>
+  <link>${SITE.url}/questions/salesforce-agentforce-arr-disclosure-new-agent-pricing</link>
+  <description>Salesforce replaced standalone Agentforce ARR with Agentic Work Units and introduced provisional $0.01–$0.10/action external agent pricing.</description>
+  <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/salesforce-agentforce-arr-disclosure-new-agent-pricing</guid>
+</item>
+<item>
   <title>Microsoft 365 Copilot Seat Utilization: Are Enterprises Over-Buying Seat-Based AI?</title>
   <link>${SITE.url}/questions/microsoft-365-copilot-seat-utilization-over-buying-ai</link>
   <description>Microsoft 365 Copilot is approaching 40M paid seats, yet 1 in 3 goes unused weekly—raising effective cost per active user by 50%.</description>

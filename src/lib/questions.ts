@@ -896,6 +896,79 @@ Enterprise buyers do not need to abandon Copilot, but blanket seat purchases bas
     ],
     relatedVendors: ["microsoft-copilot", "microsoft-dynamics-365", "salesforce"],
     relatedArticles: []
+  },
+  {
+    id: "q15",
+    slug: "salesforce-agentforce-arr-disclosure-new-agent-pricing",
+    title: "Salesforce Stopped Disclosing Agentforce ARR as Its Stock Fell About a Third in 2026. Should Enterprises Lock Into Its New Agent Pricing?",
+    question: "On December 2, 2026, Salesforce stopped breaking out standalone Agentforce ARR in its Q3 FY27 earnings release—replacing it with 7.2 billion Agentic Work Units—while unveiling new consumption-based pricing for external AI agents accessing Salesforce via MCP servers and APIs. With shares down roughly a third in 2026 and the new agent rate card still marked provisional, should enterprise buyers lock into multi-year commitments now?",
+    author: "Reviews CXO Research",
+    source: "Reviews CXO",
+    sourceUrl: "/about/methodology",
+    publishedAt: "2026-12-17",
+    excerpt: "Salesforce replaced standalone Agentforce ARR with Agentic Work Units and introduced provisional $0.01–$0.10/action external agent pricing. Here is how buyers should negotiate before committing.",
+    category: "Pricing & TCO",
+    tags: ["Salesforce", "Agentforce", "pricing", "TCO", "MCP", "AI agents", "Flex Credits"],
+    status: "published",
+    answer: `For most of 2026, Salesforce highlighted a single headline metric for its AI business. On December 2, 2026, that metric was replaced.
+
+*(Editorial note: This analysis evaluates enterprise software licensing, packaging, and procurement risk; it is not financial or investment advice.)*
+
+## What Changed in Salesforce's Q3 FY27 Reporting
+
+In its Q3 fiscal 2027 earnings release, Salesforce no longer broke out standalone annual recurring revenue (ARR) for Agentforce. One quarter earlier, its SEC Form 8-K had reported Agentforce ARR exceeding **$1.5 billion** (up over 240% year over year). Instead, Salesforce reported **7.2 billion Agentic Work Units** for the quarter—a composite usage metric that analysts noted includes acquired businesses such as Fin and Qualified.
+
+StockStory reported that following the release, Salesforce shares were down **31.7%** year-to-date—trading at **$173.16**, roughly **35%** below their December 2025 52-week high of **$266.23**—amid investor concern that autonomous AI agents could pressure per-seat CRM subscriptions. For enterprise software buyers, however, the more immediate development was the new agent pricing framework published the same day.
+
+## How Salesforce's New Agent Pricing Works
+
+On December 2, Salesforce introduced pricing and packaging rules for external AI agents—such as Claude, ChatGPT, or Microsoft Copilot—accessing CRM data through the Salesforce MCP Server, custom MCP servers, or APIs:
+
+- **Personal agents (user-level):** Agents acting for an individual user draw from pooled monthly action allowances tied to the customer's Salesforce edition.
+- **Enterprise agents (process-level):** Company-wide automated agents are metered at **$0.01 or $0.10 per action**, and every agent must be registered.
+- **Rollout timeline:** Personal agents and registration reach general availability on **December 8, 2026**, with existing personal agents required to register by **March 8, 2027**; enterprise and partner agents follow in **February 2027**. Salesforce states that pricing remains subject to change and metering has not yet begun, while traditional non-agentic API integrations keep existing limits and rates.
+- **Edition & Flex Credit bundles:** This sits alongside Salesforce's simplified editions—**Core** (500,000 Flex Credits), **Advanced** (1 million Flex Credits), and **Max** (2.75 million Flex Credits, priced at **$550/user/month**).
+
+## Three Reasons Buyers Should Wait Before Locking Volume
+
+1. **The rate card is still provisional:** Because Salesforce notes pricing is subject to change and metering is not yet live, signing multi-year volume commitments now forces buyers to guess consumption before baseline telemetry exists.
+2. **Costs scale directly with automation volume:** Futurum Group pointed out that the sharpest cost exposure sits with high-volume enterprise agents—for example, a nightly workflow updating 50,000 records at **$0.10 per action** totals **$5,000 per night**. Successful automation expands the bill alongside productivity.
+3. **Less external revenue visibility:** As the Motley Fool noted, dropping standalone Agentforce ARR means buyers and analysts lose a clean external benchmark for organic AI adoption for several quarters.
+
+## Where Commitment Still Makes Sense
+
+If your customer records, security permissions, and sales workflows already run inside Salesforce, native and registered agents operate within existing governance boundaries without rebuilding integrations. For modest usage, included Flex Credits and personal-agent allowances may absorb initial workloads, and mandatory agent registration is a sound security control most enterprises need regardless.
+
+## Five Contract Steps Before You Sign
+
+1. **Measure 60–90 days first:** Run pilot workflows and log actual action counts per process before committing to credit volume.
+2. **Negotiate hard monthly caps:** Ask for monthly spending ceilings and automated alerts—not just an uncapped overage rate after a credit pool runs dry.
+3. **Lock unit rates, not volume:** Secure per-action rate protection for the full contract term while keeping credit quantities flexible.
+4. **Separate personal and enterprise pools:** Partition individual user allowances from automated batch workflows so one heavy nightly job cannot exhaust team capacity.
+5. **Preserve standard API portability:** Ensure external AI tools can still access CRM data over standard APIs at predictable terms so you are not locked into a single agent vendor.
+
+## The Bottom Line
+
+Avoid locking into multi-year volume commitments on provisional agent pricing. Run a measured pilot, register your agents, negotiate rate caps, and revisit larger commitments once you have real workflow telemetry and clearer market proof of Agentforce economics.`,
+    findings: [
+      "Salesforce stopped breaking out standalone Agentforce ARR ($1.5B+ in Q2 FY27 Form 8-K) in Q3 FY27, reporting 7.2B Agentic Work Units instead (Crypto Briefing, SEC Form 8-K)",
+      "External AI agents (Claude, ChatGPT, Copilot) accessing Salesforce via MCP or APIs face a two-tier model: pooled personal-agent allowances and $0.01 or $0.10 per action for enterprise agents (Futurum Group)",
+      "Simplified Salesforce editions bundle 500K (Core), 1M (Advanced), and 2.75M (Max at $550/user/mo) Flex Credits (Salesforce News)",
+      "High-volume enterprise automation carries steep exposure—e.g., 50,000 nightly record updates at $0.10/action equals $5,000/night (Futurum Group)",
+      "Buyers should run 60–90 day action-count pilots, negotiate monthly spending caps and rate locks, and separate personal vs. enterprise agent pools"
+    ],
+    sources: [
+      { title: "Salesforce Form 8-K — Q2 FY27 Results (Agentforce ARR $1.5B+)", url: "https://www.sec.gov/Archives/edgar/data/0001108524/000110852426000187/crm-q2fy27xexhibit991.htm" },
+      { title: "Crypto Briefing — Salesforce Stops Reporting AI ARR (Dec 2, 2026)", url: "https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/" },
+      { title: "The Next Web — Salesforce Forecast Misses Despite Record Quarter", url: "https://thenextweb.com/news/salesforce-forecast-misses-agentforce-arr-shares" },
+      { title: "StockStory — Why Salesforce Shares Are Plunging (Dec 3, 2026)", url: "https://stockstory.org/us/stocks/nyse/crm/news/why-up-down/why-salesforce-shares-are-plunging-today" },
+      { title: "Motley Fool — Why Salesforce Stock Fell Today (Dec 3, 2026)", url: "https://www.fool.com/investing/2026/12/03/why-salesforce-stock-fell-today/" },
+      { title: "Motley Fool — Salesforce Financial Strategy in the Age of AI Agents (Dec 8, 2026)", url: "https://www.fool.com/investing/2026/12/08/how-salesforce-just-unveiled-its-financial-strategy-to-beat-the-saaspocalypse-in-the-age-of-ai-agents/" },
+      { title: "Futurum Group — Salesforce Agent Pricing Meters Outside AI", url: "https://futurumgroup.com/insights/salesforce-agent-pricing-meters-outside-ai/" },
+      { title: "Salesforce News — Salesforce Simplifies Editions (2026)", url: "https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/" }
+    ],
+    relatedVendors: ["salesforce", "salesforce-einstein", "microsoft-copilot"],
+    relatedArticles: []
   }
 ];
 

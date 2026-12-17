@@ -177,7 +177,7 @@ export const VENDORS: Vendor[] = [
         "Data Cloud adds significant cost for AI capabilities",
         "Budget on assumption renewal quote will be higher than original",
       ],
-      uncertainty: "September 2026 edition simplification may change pricing structure. Data Cloud credit costs depend on data volume.",
+      uncertainty: "December 2026 edition simplification (Core 500K / Advanced 1M / Max 2.75M Flex Credits at $550/user/mo) and provisional external MCP/API enterprise agent metering ($0.01–$0.10/action, not yet billed) remain subject to change.",
     },
     evidenceSources: [
       { title: "Salesforce CRM Pricing Page", type: "Official", description: "Current pricing reviewed July 2026", url: "https://www.salesforce.com/pricing/", date: "July 2026" },
