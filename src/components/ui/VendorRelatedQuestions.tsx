@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Question } from "@/lib/questions";
 
-type SortOption = "newest" | "oldest" | "title";
+type SortOption = "newest" | "trending" | "oldest" | "title";
 
 interface VendorRelatedQuestionsProps {
   questions: Question[];
@@ -27,6 +27,15 @@ export function VendorRelatedQuestions({ questions }: VendorRelatedQuestionsProp
         : questions.filter((q) => q.category === selectedCategory);
 
     return [...filtered].sort((a, b) => {
+      if (sortBy === "trending") {
+        const trendDiff = (b.trending ? 1 : 0) - (a.trending ? 1 : 0);
+        if (trendDiff !== 0) return trendDiff;
+        const depthDiff =
+          (b.sources?.length || 0) +
+          (b.findings?.length || 0) -
+          ((a.sources?.length || 0) + (a.findings?.length || 0));
+        if (depthDiff !== 0) return depthDiff;
+      }
       if (sortBy === "oldest") {
         return new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime();
       }
@@ -64,6 +73,7 @@ export function VendorRelatedQuestions({ questions }: VendorRelatedQuestionsProp
                 className="rounded-lg border border-border bg-surface-alt px-2.5 py-1.5 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
               >
                 <option value="newest">Newest First</option>
+                <option value="trending">Trending &amp; Featured</option>
                 <option value="oldest">Oldest First</option>
                 <option value="title">Title (A–Z)</option>
               </select>

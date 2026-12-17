@@ -21,6 +21,7 @@ export interface Question {
   }[];
   relatedVendors?: string[];
   relatedArticles?: string[];
+  trending?: boolean;
   image?: {
     src: string;
     alt: string;
@@ -42,6 +43,7 @@ export const QUESTIONS: Question[] = [
     category: "AI Platforms",
     tags: ["Salesforce", "Agentforce", "ROI", "enterprise deployment", "hallucination", "pricing"],
     status: "published",
+    trending: true,
     answer: `This is a common pattern in early Agentforce deployments. The gap between Dreamforce demos and production reality is significant.
 
 ## Key Findings
@@ -689,6 +691,7 @@ Zoho CRM delivers genuine enterprise features at its price point. The trade-off 
     category: "Vendor Management",
     tags: ["software tax", "vendor lock-in", "TCO", "licensing", "enterprise IT", "CRM", "ERP"],
     status: "published",
+    trending: true,
     answer: `Every enterprise IT leader knows the email: a core system hits end-of-support next year, and the replacement comes with a steeper price tag and a restructured license. Your team didn't ask for the change, yet the budget has to absorb it anyway. Across large organizations, that recurring, unchosen spend has earned a blunt label: the **"software tax."**
 
 ## What the Data Shows
@@ -765,6 +768,7 @@ The software tax won't disappear on its own, but it is negotiable. Teams that se
     category: "AI Strategy",
     tags: ["Oracle", "OCI", "AI Strategy", "cloud", "ERP", "CRM", "vendor risk"],
     status: "published",
+    trending: true,
     image: {
       src: "/images/oracle-2026-backlog-vs-stock.jpg",
       alt: "Oracle in 2026: $664B contracted backlog, -50% share price, $28.5B Q1 FY2027 capex, and +11% FY2026 cloud apps revenue",
@@ -837,6 +841,7 @@ Current Oracle ERP customers have little reason to panic-switch mid-cycle, given
     category: "Pricing & TCO",
     tags: ["Microsoft Copilot", "Microsoft 365", "pricing", "TCO", "seat utilization", "usage-based billing"],
     status: "published",
+    trending: true,
     answer: `Microsoft 365 Copilot's commercial momentum has accelerated sharply over 2026. Directions on Microsoft noted that Microsoft first disclosed 15 million paid Copilot seats in January 2026 out of 450 million commercial Microsoft 365 subscribers, before crossing 30 million paid seats by July. Independent tracker First Page Sage estimated total paid seats reached **38.1 million** in October 2026.
 
 *(Editorial note: This analysis evaluates enterprise software licensing and TCO; it is not financial or investment advice.)*
@@ -910,6 +915,7 @@ Enterprise buyers do not need to abandon Copilot, but blanket seat purchases bas
     category: "Pricing & TCO",
     tags: ["Salesforce", "Agentforce", "pricing", "TCO", "MCP", "AI agents", "Flex Credits"],
     status: "published",
+    trending: true,
     answer: `For most of 2026, Salesforce highlighted a single headline metric for its AI business. On December 2, 2026, that metric was replaced.
 
 *(Editorial note: This analysis evaluates enterprise software licensing, packaging, and procurement risk; it is not financial or investment advice.)*
