@@ -3,6 +3,13 @@ import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>Nscale Halted an Anthropic Data Center: Should Enterprise Buyers Worry About AI Vendor Supply Risk?</title>
+  <link>${SITE.url}/questions/nscale-anthropic-data-center-pause-ai-vendor-supply-risk</link>
+  <description>Nscale's pause on a $45B Anthropic data center highlights upstream AI financing risk and how it affects Salesforce Agentforce and enterprise AI buyers.</description>
+  <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/nscale-anthropic-data-center-pause-ai-vendor-supply-risk</guid>
+</item>
+<item>
   <title>Salesforce Agentforce ARR &amp; New MCP Agent Pricing: Should Enterprises Lock In?</title>
   <link>${SITE.url}/questions/salesforce-agentforce-arr-disclosure-new-agent-pricing</link>
   <description>Salesforce replaced standalone Agentforce ARR with Agentic Work Units and introduced provisional $0.01–$0.10/action external agent pricing.</description>
