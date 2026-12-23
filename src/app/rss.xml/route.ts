@@ -3,6 +3,13 @@ import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>Exa's $7B Valuation: Will Agent Search Replace Enterprise Search?</title>
+  <link>${SITE.url}/questions/exa-7-billion-agent-search-enterprise-search</link>
+  <description>Exa raised $500M at a $7B valuation to build search for AI agents. What that means for enterprise search, and how CIOs should evaluate the shift.</description>
+  <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/exa-7-billion-agent-search-enterprise-search</guid>
+</item>
+<item>
   <title>Nscale Halted an Anthropic Data Center: Should Enterprise Buyers Worry About AI Vendor Supply Risk?</title>
   <link>${SITE.url}/questions/nscale-anthropic-data-center-pause-ai-vendor-supply-risk</link>
   <description>Nscale's pause on a $45B Anthropic data center highlights upstream AI financing risk and how it affects Salesforce Agentforce and enterprise AI buyers.</description>

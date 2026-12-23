@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!question) return {};
 
   return {
-    title: toShortTitle(question.title),
+    title: question.seoTitle ? { absolute: question.seoTitle } : toShortTitle(question.title),
     description: question.excerpt,
     alternates: { canonical: `${SITE.url}/questions/${question.slug}` },
     openGraph: {

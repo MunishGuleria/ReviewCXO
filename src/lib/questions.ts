@@ -4,6 +4,8 @@ export interface Question {
   id: string;
   slug: string;
   title: string;
+  /** Optional search-result title; rendered without the " | Reviews CXO" suffix. Defaults to a shortened title. */
+  seoTitle?: string;
   question: string;
   author: string;
   source: string;
@@ -1066,8 +1068,83 @@ The Nscale pause and tech sell-off reflect how leveraged AI infrastructure is be
     ],
     relatedVendors: ["salesforce", "microsoft-copilot", "sap-joule"],
     relatedArticles: ["/questions/salesforce-claudeforce-anthropic-partnership-enterprise-impact"]
+  },
+  {
+    id: "q17",
+    slug: "exa-7-billion-agent-search-enterprise-search",
+    title: "AI data-indexing startup Exa just hit a $7 billion valuation on a $500M raise—are specialized agent search engines replacing traditional enterprise search?",
+    seoTitle: "Exa's $7B Valuation: Will Agent Search Replace Enterprise Search?",
+    question: "Exa, a search engine built for AI agents, just raised $500M at a $7B valuation and says it will expand into proprietary data. We run enterprise search across our documents and CRM, and our sales teams are piloting AI agents. Should we expect agent search engines to replace our enterprise search, and how should we evaluate them?",
+    author: "Reviews CXO Research",
+    source: "Reviews CXO",
+    sourceUrl: "/about/methodology",
+    publishedAt: "2026-12-23",
+    excerpt: "Exa raised $500M at a $7B valuation to build search for AI agents. What that means for enterprise search, and how CIOs should evaluate the shift.",
+    category: "AI Strategy",
+    tags: ["Exa", "agent search", "enterprise search", "AI agents", "AI funding", "data governance"],
+    status: "published",
+    answer: `**Not yet.** Agent search engines such as Exa are becoming a new layer that feeds AI agents clean, citable information, not a replacement for enterprise search. Enterprise search's hardest job is enforcing who may see what, and that is the part agent search vendors are only now taking on. Most enterprises will run both.
+
+## Key Findings
+
+### What happened?
+Exa Labs, a San Francisco startup that builds search for AI agents, announced a **$500 million Series D at a $7 billion valuation** on December 9, 2026. Menlo Ventures led the round, with participation from TCV, Tiger Global, Evantic Capital and Sapphire Ventures; some outlets also list Madrona.
+
+The valuation is more than **three times** the $2.2 billion Exa was valued at seven months earlier, when Andreessen Horowitz led its $250 million Series C. Menlo Ventures said Exa has grown more than 10x in each of the last three years and recently passed **$100 million in annual recurring revenue**, which puts the valuation at roughly **70 times revenue**.
+
+### What is agent search?
+Agent search is search built for software rather than people. A person types a few words and scans ten links. An AI agent runs many searches in a row, wants clean content instead of web pages, and needs sources it can cite. Exa designs for that machine buyer and charges by API usage. Exa says it has more than **7,000 customers**, including AWS, Cognition, Firefox, Vercel, Legora and Mercor.
+
+### Why does this matter for enterprise IT?
+Because of where the money is going. Exa says the funding will take it beyond web search into a broader **information engine for AI agents, covering both public and proprietary data**. Proprietary data, meaning a company's own documents, tickets and records, is exactly what enterprise search platforms index today. That puts agent search on a path toward enterprise search territory.
+
+### Will agent search replace enterprise search?
+In the near term it is more likely to sit alongside it. Enterprise search's hardest job isn't finding text. It is **enforcing permissions**, so an employee, or an agent acting for one, sees only what they are allowed to see. Years of connectors, access controls and compliance work sit behind that.
+
+Agent search engines have historically focused on public web data. Moving into private data means taking on permission enforcement, data residency and audit requirements, which is where enterprise search vendors have the head start.
+
+### What does this mean for sales AI platforms?
+The sales AI platforms Reviews CXO evaluates (Salesforce Agentforce and Einstein, Microsoft Copilot for Sales, SAP Joule and Oracle Fusion Cloud Sales) ground their agents mainly in data inside their own ecosystems. Adding agent search brings an outside data source into that picture, which makes two ASCS dimensions more important:
+
+- **Security & Governance (Dimension 8):** Salesforce **9.9**, SAP Joule **9.9**, Microsoft Copilot for Sales **9.8**, Oracle **9.2** out of 10. Any external search layer must respect the same access controls these platforms enforce.
+- **Cross-System Reasoning (Dimension 3):** Microsoft Copilot for Sales **8.8**, SAP Joule **8.8**, Oracle **8.7**, Salesforce **8.2** out of 10. These platforms reason well inside their own stacks; combining them with web or third-party data still takes integration work.
+
+### How solid is the $7 billion figure?
+Treat it as a private-market price, not a trading price. Exa is privately held, so the valuation reflects what investors agreed to pay in this round. On December 21, 2026, Exa filed a Form D with the SEC reporting **$464.1 million sold of a $502.1 million offering** to 32 investors. The filing does not identify itself as the Series D, so it neither confirms nor contradicts the announced $500 million. At roughly 70 times revenue, the price assumes rapid growth continues.
+
+## What CIOs Should Ask Agent Search Vendors
+
+1. **Who is the user?** If agents do the searching, judge tools on API speed, cost per query and citation quality, not on the search box.
+2. **How are permissions enforced?** When an agent searches internal data on a user's behalf, does it see only what that user is allowed to see?
+3. **Where does the data go?** Are internal documents copied into the vendor's index, or searched where they already live, and in which regions are they processed?
+4. **Can it cite its sources?** Agents that act on search results need traceable sources for audit and compliance.
+5. **Does it work with what you already have?** The best near-term setup often pairs agent web search with your existing enterprise search for internal data.
+
+## The Bottom Line
+
+Exa's valuation signals that search for machines is becoming its own market. Enterprise search won't disappear, but it will increasingly be judged by how well it serves AI agents, not just the people who used to type into it.
+
+*This analysis is for information only and is not investment advice.*`,
+    findings: [
+      "Exa raised a $500M Series D at a $7B valuation (Dec 9, 2026), led by Menlo Ventures, 3x its value seven months earlier",
+      "Menlo Ventures says Exa passed $100M ARR, implying a valuation of roughly 70x revenue",
+      "Exa plans to expand from web search into public and proprietary data for AI agents",
+      "Agent search is more likely to become a new layer than to replace enterprise search in the near term",
+      "Permission enforcement, data residency and citations are the deciding criteria for enterprise buyers",
+      "An SEC Form D filed Dec 21, 2026 reports $464.1M sold of a $502.1M offering"
+    ],
+    sources: [
+      { title: "TechCrunch — AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months (Dec 9, 2026)", url: "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/" },
+      { title: "Fortune — Exa, the search engine built for AI agents, secures $500 million Series D (Dec 9, 2026)", url: "https://fortune.com/2026/12/09/exclusive-exa-search-engine-built-for-ai-agents-raises-500-million-series-d/" },
+      { title: "Unite.AI — Exa Raises $500M Series D at $7B Valuation to Move Beyond Web Search", url: "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/" },
+      { title: "The Inference — Exa's Form D shows $464 million sold of a $502 million offering", url: "https://theinference.org/article/exa-s-first-filing-since-its-500-million-round-shows-38-million-unsold" },
+      { title: "ASCS Framework: Security & Governance and Cross-System Reasoning", url: "/about/methodology" }
+    ],
+    relatedVendors: ["microsoft-copilot", "salesforce", "sap-joule", "oracle"],
+    relatedArticles: []
   }
 ];
+
 
 export const QUESTION_CATEGORIES = [
   "AI Strategy",
