@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "About Reviews CXO — an independently operated research initiative focused on AI for enterprise sales.",
-  alternates: { canonical: "https://reviewscxo.com/about" },
+  alternates: { canonical: "https://www.reviewscxo.com/about" },
   openGraph: {
     title: "About Reviews CXO",
     description: "Research initiative focused on AI for enterprise sales.",
-    url: "https://reviewscxo.com/about",
+    url: "https://www.reviewscxo.com/about",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "website",
@@ -25,11 +25,11 @@ export default function AboutPage() {
     "@type": "AboutPage",
     name: "About Reviews CXO",
     description: "About Reviews CXO — an independently operated research initiative focused on AI for enterprise sales.",
-    url: "https://reviewscxo.com/about",
+    url: "https://www.reviewscxo.com/about",
     mainEntity: {
       "@type": "Organization",
       name: "Reviews CXO",
-      url: "https://reviewscxo.com",
+      url: "https://www.reviewscxo.com",
       description: "Independent AI enterprise sales research platform.",
     },
   };

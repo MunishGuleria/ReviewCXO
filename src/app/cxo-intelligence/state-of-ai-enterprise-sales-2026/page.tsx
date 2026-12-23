@@ -7,11 +7,11 @@ export const metadata: Metadata = {
   title: "State of AI in Enterprise Sales 2026",
   description:
     "Original primary research based on interviews and surveys with enterprise decision-makers.",
-  alternates: { canonical: "https://reviewscxo.com/cxo-intelligence/state-of-ai-enterprise-sales-2026" },
+  alternates: { canonical: "https://www.reviewscxo.com/cxo-intelligence/state-of-ai-enterprise-sales-2026" },
   openGraph: {
     title: "State of AI in Enterprise Sales 2026",
     description: "Original primary research with enterprise decision-makers.",
-    url: "https://reviewscxo.com/cxo-intelligence/state-of-ai-enterprise-sales-2026",
+    url: "https://www.reviewscxo.com/cxo-intelligence/state-of-ai-enterprise-sales-2026",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "article",
@@ -24,16 +24,16 @@ export default function StateOfAIReportPage() {
     "@type": "Report",
     name: "State of AI in Enterprise Sales 2026",
     description: "Original primary research based on interviews and surveys with enterprise decision-makers.",
-    url: "https://reviewscxo.com/cxo-intelligence/state-of-ai-enterprise-sales-2026",
+    url: "https://www.reviewscxo.com/cxo-intelligence/state-of-ai-enterprise-sales-2026",
     author: {
       "@type": "Organization",
       name: "Reviews CXO",
-      url: "https://reviewscxo.com",
+      url: "https://www.reviewscxo.com",
     },
     publisher: {
       "@type": "Organization",
       name: "Reviews CXO",
-      url: "https://reviewscxo.com",
+      url: "https://www.reviewscxo.com",
     },
     datePublished: "2026-09-05",
   };

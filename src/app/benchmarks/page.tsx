@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   title: "Benchmarks",
   description:
     "Controlled evaluations of AI sales platform capabilities on specific enterprise tasks with published methodology.",
-  alternates: { canonical: "https://reviewscxo.com/benchmarks" },
+  alternates: { canonical: "https://www.reviewscxo.com/benchmarks" },
   openGraph: {
     title: "AI Sales Platform Benchmarks",
     description: "Controlled evaluations of AI sales platform capabilities.",
-    url: "https://reviewscxo.com/benchmarks",
+    url: "https://www.reviewscxo.com/benchmarks",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "website",

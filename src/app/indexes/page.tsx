@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   title: "Indexes",
   description:
     "Composite scores and rankings using the ASCS 12-dimension framework.",
-  alternates: { canonical: "https://reviewscxo.com/indexes" },
+  alternates: { canonical: "https://www.reviewscxo.com/indexes" },
   openGraph: {
     title: "AI Sales Platform Indexes",
     description: "Composite scores and rankings using the ASCS 12-dimension framework.",
-    url: "https://reviewscxo.com/indexes",
+    url: "https://www.reviewscxo.com/indexes",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "website",

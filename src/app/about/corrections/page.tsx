@@ -5,11 +5,11 @@ export const metadata: Metadata = {
   title: "Corrections",
   description:
     "How Reviews CXO handles errors, updates, and score recalculations.",
-  alternates: { canonical: "https://reviewscxo.com/about/corrections" },
+  alternates: { canonical: "https://www.reviewscxo.com/about/corrections" },
   openGraph: {
     title: "Corrections & Retractions — Reviews CXO",
     description: "How the publication handles errors, updates, and score recalculations.",
-    url: "https://reviewscxo.com/about/corrections",
+    url: "https://www.reviewscxo.com/about/corrections",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "article",

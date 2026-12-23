@@ -5,11 +5,11 @@ import { NewsletterForm } from "@/components/ui/NewsletterForm";
 export const metadata: Metadata = {
   title: "Newsletter",
   description: "Get new research delivered to your inbox.",
-  alternates: { canonical: "https://reviewscxo.com/newsletter" },
+  alternates: { canonical: "https://www.reviewscxo.com/newsletter" },
   openGraph: {
     title: "Reviews CXO Newsletter",
     description: "Get new AI enterprise sales research delivered to your inbox.",
-    url: "https://reviewscxo.com/newsletter",
+    url: "https://www.reviewscxo.com/newsletter",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "website",

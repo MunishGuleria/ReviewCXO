@@ -16,7 +16,14 @@ export interface AnalystEvaluation {
 }
 
 export interface CustomerSentiment {
-  aggregateRatings: { platform: string; rating: string; reviewCount: string; notes?: string }[];
+  aggregateRatings: {
+    platform: string;
+    rating: string;
+    reviewCount: string;
+    notes?: string;
+    /** Shown for context but not averaged (e.g. a broader parent-product listing). */
+    excludeFromAverage?: boolean;
+  }[];
   positiveThemes: string[];
   negativeThemes: string[];
   contradictions?: string;
@@ -52,8 +59,8 @@ export interface Vendor {
   founded: number;
   hq: string;
   website: string;
-  rating: number; // aggregate satisfaction rating (0-5)
-  reviewCount: number;
+  rating: number; // fallback only; overwritten by computeAggregateRating() when sourced ratings exist
+  reviewCount: number; // fallback only; see computeAggregateRating()
   pricing: string;
   freeTrial: boolean;
   bestFor: string[];
@@ -133,12 +140,11 @@ export const VENDORS: Vendor[] = [
     },
     customerSentiment: {
       aggregateRatings: [
-        { platform: "G2", rating: "4.4/5", reviewCount: "25,877", notes: "Sales Cloud specifically" },
-        { platform: "Capterra", rating: "4.4/5", reviewCount: "18,806", notes: "Consistent positive product ratings" },
-        { platform: "Gartner Peer Insights", rating: "4.5/5", reviewCount: "2,461", notes: "Enterprise buyer focus" },
-        { platform: "Trustpilot", rating: "1.3/5", reviewCount: "644", notes: "84% one-star; billing/support complaints" },
-        { platform: "Software Advice", rating: "4.4/5", reviewCount: "10,354" },
-        { platform: "TrustRadius", rating: "8.1/10", reviewCount: "200+" },
+        { platform: "G2", rating: "4.4/5", reviewCount: "27,723", notes: "Agentforce Sales (formerly Sales Cloud) listing" },
+        { platform: "Capterra", rating: "4.4/5", reviewCount: "18,833", notes: "Salesforce Sales Cloud" },
+        { platform: "Gartner Peer Insights", rating: "4.4/5", reviewCount: "2,475", notes: "Salesforce Sales Cloud" },
+        { platform: "TrustRadius", rating: "8.8/10", reviewCount: "3,472", notes: "Agentforce Sales (formerly Sales Cloud)" },
+        { platform: "Trustpilot", rating: "1.3/5", reviewCount: "644", notes: "Consumer site; 84% one-star; billing/support complaints" },
       ],
       positiveThemes: [
         "Customization depth — reviewers consistently praise ability to handle complex, multi-stage sales processes",
@@ -233,11 +239,10 @@ export const VENDORS: Vendor[] = [
     },
     customerSentiment: {
       aggregateRatings: [
-        { platform: "G2", rating: "3.8/5", reviewCount: "1,365 (Sales); 7,165 total" },
-        { platform: "Capterra", rating: "4.4/5", reviewCount: "5,800+" },
-        { platform: "Gartner Peer Insights", rating: "4.4/5", reviewCount: "327" },
-        { platform: "TrustRadius", rating: "8.0/10", reviewCount: "68" },
-        { platform: "Software Advice", rating: "4.4/5", reviewCount: "5,819" },
+        { platform: "G2", rating: "3.8/5", reviewCount: "1,629", notes: "Dynamics 365 Sales listing" },
+        { platform: "Capterra", rating: "4.4/5", reviewCount: "5,797", notes: "Dynamics 365 umbrella listing (all apps); Sales listing has too few reviews" },
+        { platform: "Gartner Peer Insights", rating: "4.3/5", reviewCount: "616", notes: "Microsoft Dynamics 365 Sales" },
+        { platform: "TrustRadius", rating: "8.1/10", reviewCount: "1,029", notes: "Microsoft Dynamics 365 (no separate Sales listing)" },
       ],
       positiveThemes: [
         "Microsoft 365 Integration — most consistently praised capability across all review sources",
@@ -341,10 +346,11 @@ export const VENDORS: Vendor[] = [
     },
     customerSentiment: {
       aggregateRatings: [
-        { platform: "G2 (Sales Hub)", rating: "4.4/5", reviewCount: "14,400+", notes: "Strong usability, pipeline, and workflow ratings" },
-        { platform: "Capterra (Sales Hub / CRM)", rating: "4.5/5", reviewCount: "500+", notes: "Praised for productivity and free/starter value; pricing cliff noted" },
-        { platform: "Gartner Peer Insights", rating: "4.3/5", reviewCount: "Enterprise/Mid-Market", notes: "Fast deployment vs. Salesforce; less deep custom-code flexibility" },
-        { platform: "Trustpilot", rating: "1.7/5", reviewCount: "1,000+", notes: "General brand/billing feedback; strict renewal and downgrade complaints" },
+        { platform: "G2", rating: "4.4/5", reviewCount: "14,463", notes: "HubSpot Sales Hub; strong usability, pipeline, and workflow ratings" },
+        { platform: "Capterra", rating: "4.5/5", reviewCount: "587", notes: "HubSpot Sales Hub; praised for productivity and starter value" },
+        { platform: "Gartner Peer Insights", rating: "4.4/5", reviewCount: "482", notes: "Sales Hub (Sales Force Automation Platforms)" },
+        { platform: "TrustRadius", rating: "8.9/10", reviewCount: "584", notes: "HubSpot Sales Hub" },
+        { platform: "Trustpilot", rating: "1.7/5", reviewCount: "1,000+", notes: "Consumer site; billing, renewal and downgrade complaints" },
       ],
       positiveThemes: [
         "Ease of use & fast adoption — minimal rep training required compared to Salesforce",
@@ -358,7 +364,7 @@ export const VENDORS: Vendor[] = [
         "Complex customization ceiling — advanced custom objects and reporting carry a steeper learning curve",
         "Limited ERP depth — requires external ETL/middleware for deep supply-chain or finance sync",
       ],
-      contradictions: "HubSpot averages 4.4/5 across B2B product marketplaces (G2 4.4, Capterra 4.5, Gartner 4.3) for usability and adoption, yet scores ~1.7/5 on Trustpilot due to rigid annual contracts, seat-tier jumps, and billing disputes.",
+      contradictions: "HubSpot averages 4.4/5 across B2B review platforms (G2 4.4, Capterra 4.5, Gartner Peer Insights 4.4, TrustRadius 8.9/10) for usability and adoption, yet scores ~1.7/5 on Trustpilot due to rigid annual contracts, seat-tier jumps, and billing disputes.",
     },
     aiCapabilities: {
       assessment: "Breeze AI embeds generative Copilot assistance, data enrichment, and specialized agents (such as the Breeze Prospecting Agent) across HubSpot hubs, backed by metered HubSpot Credits.",
@@ -394,7 +400,7 @@ export const VENDORS: Vendor[] = [
     evidenceSources: [
       { title: "HubSpot Sales Hub Pricing", type: "Official", description: "2026 Sales Hub seat tiers, onboarding fees, and included limits.", url: "https://www.hubspot.com/pricing/sales", date: "2026" },
       { title: "HubSpot Trust Center", type: "Official", description: "SOC 2 Type II, SOC 3, GDPR DPA, AWS ISO 27001, and Enterprise HIPAA documentation.", url: "https://trust.hubspot.com/", date: "2026" },
-      { title: "HubSpot Sales Hub Reviews on G2", type: "Independent", description: "4.4/5 across 14,400+ verified B2B user reviews.", url: "https://www.g2.com/products/hubspot-sales-hub/reviews", date: "Retrieved Dec 2026" },
+      { title: "HubSpot Sales Hub Reviews on G2", type: "Independent", description: "4.4/5 across 14,463 verified B2B user reviews.", url: "https://www.g2.com/products/hubspot-sales-hub/reviews", date: "Retrieved Dec 2026" },
       { title: "HubSpot Sales Hub Reviews on Capterra", type: "Independent", description: "4.5/5 verified SMB and mid-market user reviews.", url: "https://www.capterra.com/p/152373/HubSpot-Sales-Hub/", date: "Retrieved Dec 2026" },
       { title: "HubSpot Reviews on Trustpilot", type: "Customer", description: "Consumer and billing/contract sentiment (~1.7/5 across 1,000+ reviews).", url: "https://www.trustpilot.com/review/hubspot.com", date: "Retrieved Dec 2026" },
     ],
@@ -463,10 +469,10 @@ export const VENDORS: Vendor[] = [
     },
     customerSentiment: {
       aggregateRatings: [
-        { platform: "G2", rating: "4.1/5", reviewCount: "2,896" },
-        { platform: "Capterra", rating: "4.3/5", reviewCount: "6,978" },
-        { platform: "TrustRadius", rating: "8.5/10", reviewCount: "1,031" },
-        { platform: "SoftwareAdvice", rating: "4.3/5", reviewCount: "6,200+" },
+        { platform: "G2", rating: "4.1/5", reviewCount: "2,945" },
+        { platform: "Capterra", rating: "4.3/5", reviewCount: "7,004" },
+        { platform: "Gartner Peer Insights", rating: "4.4/5", reviewCount: "1,421" },
+        { platform: "TrustRadius", rating: "8.3/10", reviewCount: "1,044" },
         { platform: "SoftwareReviews", rating: "8.8/10", reviewCount: "N/A", notes: "94% positive sentiment" },
       ],
       positiveThemes: [
@@ -507,8 +513,8 @@ export const VENDORS: Vendor[] = [
     evidenceSources: [
       { title: "Zoho CRM Pricing Page", type: "Official", description: "Current pricing reviewed August 2026", url: "https://www.zoho.com/crm/zohocrm-pricing.html", date: "August 2026" },
       { title: "Zoho CRM Reviews on G2", type: "Independent", description: "Public customer reviews across independent platforms", url: "https://www.g2.com/products/zoho-crm/reviews", date: "Retrieved Aug 2026" },
-      { title: "Zoho CRM Reviews on Capterra", type: "Independent", description: "6,978 verified reviews across Capterra network", url: "https://www.capterra.com/p/147846/Zoho-CRM/reviews/", date: "Retrieved Aug 2026" },
-      { title: "Zoho CRM TrustRadius Reviews", type: "Analyst", description: "1,031 verified enterprise buyer reviews", url: "https://www.trustradius.com/products/zoho-crm/reviews", date: "Retrieved Aug 2026" },
+      { title: "Zoho CRM Reviews on Capterra", type: "Independent", description: "4.3/5 across 7,004 verified reviews", url: "https://www.capterra.com/p/147846/Zoho-CRM/reviews/", date: "Retrieved Aug 2026" },
+      { title: "Zoho CRM TrustRadius Reviews", type: "Analyst", description: "8.3/10 across 1,044 verified buyer reviews", url: "https://www.trustradius.com/products/zoho-crm/reviews", date: "Retrieved Aug 2026" },
       { title: "Zoho Trust & Compliance", type: "Official", description: "SOC 2, ISO 27001/27017/27018, HIPAA, GDPR compliance documentation", url: "https://www.zoho.com/trust/", date: "Retrieved Aug 2026" },
       { title: "Reddit Community Discussions", type: "Community", description: "Community experience reports across r/sales, r/smallbusiness, r/crm", url: "https://www.reddit.com/r/smallbusiness/", date: "2025-2026" },
     ],
@@ -517,6 +523,125 @@ export const VENDORS: Vendor[] = [
     ascsComposite: 7.4,
     architectureProfile: { "erpCoupling": "Connector-Based / Middleware", "reasoningEngine": "Zia AI Engine + Zoho Workplace Models", "agenticTier": "Task Automation" },
     workloadFit: { "idealDeployment": "Cost-conscious organizations and growing teams wanting an end-to-end cloud suite without per-seat enterprise surcharges.", "keyTradeOff": "AI models exhibit lower complex multi-step reasoning capabilities compared to dedicated agentic enterprise platforms." },
+  },
+  {
+    slug: "oracle",
+    name: "Oracle Fusion Cloud Sales",
+    tagline: "Sales on Oracle's Single Fusion Data Model, with AI Agent Studio and Fusion Agentic Applications",
+    category: "CRM + ERP / Enterprise Operations",
+    founded: 1977,
+    hq: "Austin, TX",
+    website: "https://www.oracle.com/cx/sales/",
+    rating: 4.2,
+    reviewCount: 491,
+    pricing: "Fusion Sales Enterprise $150/user/mo (list; 10-user minimum) · Prebuilt AI agents included, usage metered in AI Units",
+    freeTrial: false,
+    bestFor: ["Enterprises standardized on Oracle Fusion ERP/SCM", "Quote-to-cash and renewal-heavy B2B sales", "Regulated or sovereignty-sensitive deployments"],
+    pros: [
+      "Sales, quoting, order management, billing, and renewals share one Fusion data model with Oracle ERP and SCM",
+      "Prebuilt sales agents (Quote Generation, Renewal, Contact Insights, My Territory) included with Fusion Applications",
+      "AI Agent Studio supports models from OpenAI, Anthropic, Google, Meta, Cohere, and xAI",
+      "Widest deployment range in this index: OCI public cloud, Dedicated Region, Alloy, and EU/UK Sovereign Cloud",
+      "Oracle states Fusion customer data is not used to train the underlying LLMs",
+    ],
+    cons: [
+      "Gartner moved Oracle from Leader to Challenger in the 2026 Magic Quadrant for CRM Sales Platforms",
+      "Reviewers consistently cite a complex, dated UI and a steep learning curve",
+      "Heavy implementations: G2 reviewers report roughly 7 months to go live and frequent consultant dependence",
+      "AI usage moved from 'no additional cost' to metered AI Units from Release 26C",
+      "Agents see non-Oracle CRMs and ERPs only through integrations (Oracle Integration adapters)",
+    ],
+    features: ["Oracle AI Agent Studio", "Fusion Agentic Applications", "Fusion Claw agentic runtime", "Sales Command Center", "Quote Generation Agent", "Renewal Agent", "Oracle CPQ", "Sales Motions & Plays", "Territory Management"],
+    integrations: ["Oracle Fusion ERP", "Oracle Fusion SCM", "Oracle CPQ", "Oracle Integration (OIC)", "Salesforce (OIC adapter)", "SAP (OIC IDoc adapter)", "Workday", "ServiceNow", "Snowflake (data replication)"],
+    certifications: ["GDPR (Oracle DPA)", "EU & UK Sovereign Cloud", "HIPAA (Advanced Security add-on)", "FedRAMP High (OCI Government Cloud)", "SOC 1 & ISO 27001 reports (Dedicated Region)"],
+    deployment: ["Cloud (OCI SaaS)", "Dedicated Region", "Sovereign Cloud (EU/UK)", "Alloy"],
+    analystEvaluation: {
+      editorialNarrative: "Oracle Fusion Cloud Sales (formerly Oracle CX Sales and Oracle Sales Cloud) is the sales force automation component of Oracle Fusion Cloud CX. Its defining architectural trait is that sales, quoting, ordering, billing, and renewals run on the same Fusion data model as Oracle ERP and SCM, so AI agents can reason over operational and customer data without a sync layer. Through 2026 Oracle shipped prebuilt sales agents, 22 Fusion Agentic Applications, the Fusion Claw execution runtime, and Claw-powered CX applications announced at Oracle AI World 2026. The trade-offs are real: Gartner repositioned Oracle as a Challenger in its 2026 CRM Sales Platforms Magic Quadrant and flagged agentic AI as complicated to configure and maintain, reviewers report a complex UI and long implementations, and AI usage is now metered in AI Units.",
+      idealEnterpriseWorkloads: [
+        "Enterprises already running Oracle Fusion ERP or SCM that want sales AI grounded in order, billing, and supply data",
+        "Complex quote-to-cash, CPQ, and subscription renewal motions",
+        "Public sector and regulated buyers that need Dedicated Region or Sovereign Cloud deployment",
+      ],
+      knownLimitations: [
+        "Value drops for mixed estates: with Salesforce or SAP as the system of record, agents only see those systems through interfaces",
+        "Steep learning curve and consultant-heavy implementations reported across review platforms",
+        "Metered AI Units and differing published allocations make AI cost forecasting harder",
+        "AI reasoning for some regions runs where the model provider hosts it, with no region-pinning control yet",
+      ],
+      coreStrengths: [
+        "Native single-data-model coupling between CX Sales and Fusion ERP/SCM",
+        "Broad, rapidly expanding agent catalog plus a low-code and pro-code agent builder",
+        "Multi-vendor LLM choice inside AI Agent Studio",
+        "Most flexible deployment and sovereignty options among evaluated suites",
+      ],
+    },
+    customerSentiment: {
+      aggregateRatings: [
+        { platform: "G2", rating: "3.9/5", reviewCount: "~160", notes: "Oracle Sales Cloud listing" },
+        { platform: "Capterra", rating: "4.3/5", reviewCount: "18", notes: "Oracle Cloud CX combined listing; no Sales-only listing; small sample" },
+        { platform: "Gartner Peer Insights", rating: "4.3/5", reviewCount: "150", notes: "Oracle CX Sales" },
+        { platform: "TrustRadius", rating: "8.4/10", reviewCount: "163", notes: "Oracle Sales" },
+        { platform: "Gartner Magic Quadrant", rating: "Challenger", reviewCount: "N/A", notes: "2026 CRM Sales Platforms (Leader in the 2025 SFA edition)" },
+      ],
+      positiveThemes: [
+        "Integration with Oracle ERP — connecting sales to order, billing, and finance data",
+        "Flexible customization — configurable dashboards, reporting, and pipeline visibility",
+        "Developer-friendly APIs — REST and web services for extensions",
+      ],
+      negativeThemes: [
+        "Complex, dated UI — difficult navigation and a steep new-user learning curve",
+        "High total cost — long implementations and reliance on specialist consultants",
+        "Performance on large datasets — slow complex reports",
+        "Thinner third-party ecosystem — fewer out-of-the-box integrations than Salesforce",
+      ],
+      contradictions: "Reviewers rate Oracle highly where it is part of a Fusion ERP estate, yet the same reviews criticize usability and implementation effort. Gartner's 2026 shift from Leader to Challenger reflects that tension.",
+    },
+    aiCapabilities: {
+      assessment: "Oracle embeds AI agents directly in Fusion Applications through AI Agent Studio, prebuilt sales agents, Fusion Agentic Applications, and the Fusion Claw runtime, in which a frontier model plans and deterministic enterprise logic executes.",
+      strengths: [
+        "Agents reason over shared CX, ERP, and SCM records without a separate integration layer",
+        "Choice of models from OpenAI, Anthropic, Google, Meta, Cohere, and xAI, plus bring-your-own-model",
+        "Observability, ROI measurement, and safety controls added to AI Agent Studio at AI World 2026",
+      ],
+      weaknesses: [
+        "Gartner (2026) cautions that agentic AI can be complicated to configure and maintain",
+        "Usage-metered AI Units since Release 26C, with premium models consuming more units per action",
+        "Pricing for the newest Claw-powered CX applications has not been disclosed",
+      ],
+      governance: "Oracle states Fusion customer data is not used to train the underlying LLMs and that role-based access controls apply to agents. Customer-connected external models follow their provider's terms.",
+    },
+    pricingDetails: {
+      model: "Per hosted named user per month on multi-year subscriptions, with AI agents included but metered in AI Units (1 AI Unit = $0.01).",
+      breakdown: [
+        { component: "Fusion Sales Enterprise", price: "$150/user/month (list; 10-user minimum)" },
+        { component: "Fusion Sales and Service Limited", price: "$25/user/month (list; 10-user minimum)" },
+        { component: "AI Agent Studio & prebuilt agents", price: "Included; usage metered in AI Units" },
+        { component: "Additional AI Units", price: "$1,000 per 100,000 units" },
+      ],
+      tcoConsiderations: [
+        "Implementation and partner services typically exceed first-year license cost for complex deployments",
+        "Premium LLMs consume more AI Units per action than basic models; non-production usage is also metered",
+        "Fusion Agentic Applications are a separate subscription with pooled AI Units",
+        "Standard multi-year terms limit mid-contract seat flexibility",
+      ],
+      uncertainty: "Published sources differ on the included monthly AI Unit allocation (20,000 vs. 30,000 per production environment). Negotiated discounts are common, and list prices should be confirmed against Oracle's current price list.",
+    },
+    evidenceSources: [
+      { title: "Oracle Fusion Cloud Sales", type: "Official", description: "Product overview: sales, quoting, ordering, billing, and renewals on one platform.", url: "https://www.oracle.com/cx/sales/", date: "2026" },
+      { title: "Oracle AI agents for marketing, sales and service", type: "Official", description: "Prebuilt sales agents at no additional cost (Feb 10, 2026).", url: "https://www.prnewswire.com/news-releases/oracle-ai-agents-help-marketing-sales-and-service-leaders-enhance-customer-experiences-302681980.html", date: "Feb 2026" },
+      { title: "Claw-powered Fusion Agentic Applications for CX", type: "Official", description: "Oracle AI World 2026 CX application announcements.", url: "https://www.prnewswire.com/news-releases/oracle-introduces-claw-powered-fusion-agentic-applications-for-customer-experience-302919007.html", date: "Oct 2026" },
+      { title: "Oracle AI agents: understanding the pricing model", type: "Independent", description: "AI Unit metering from Release 26C and model consumption rates.", url: "https://www.version1.com/en-us/blog/oracle-ai-agents-understanding-the-pricing-model-before-you-commit/", date: "Jun 2026" },
+      { title: "Oracle Fusion Claw: autonomy arrives with a receipt", type: "Analyst", description: "Service Description terms, AI Unit allocations, and inference-residency caveats.", url: "https://greyhoundresearch.com/oracle-fusion-claw-autonomy-arrives-with-a-receipt/", date: "Oct 2026" },
+      { title: "Gartner Magic Quadrant for CRM Sales Platforms 2026", type: "Analyst", description: "Oracle positioned as a Challenger; coverage by CX Today.", url: "https://www.cxtoday.com/crm/gartner-magic-quadrant-crm-sales-platforms-2026/", date: "Aug 2026" },
+      { title: "Oracle Sales Cloud Reviews on G2", type: "Independent", description: "3.9/5 across ~160 verified reviews.", url: "https://www.g2.com/products/oracle-sales-cloud/reviews", date: "Retrieved Dec 2026" },
+      { title: "Oracle CX Sales on Gartner Peer Insights", type: "Independent", description: "4.3/5 across 150 ratings.", url: "https://www.gartner.com/reviews/product/oracle-cx-sales", date: "Retrieved Dec 2026" },
+      { title: "Oracle Sales on TrustRadius", type: "Independent", description: "8.4/10 across 163 reviews and ratings.", url: "https://www.trustradius.com/products/oracle-sales/reviews/all", date: "Retrieved Dec 2026" },
+    ],
+    ascsScores: { "1": 9.4, "2": 8.5, "3": 8.7, "4": 8.4, "5": 8.6, "6": 8.5, "7": 7.2, "8": 9.2, "9": 8, "10": 8.8, "11": 7.5, "12": 8 },
+    ascsEvidence: { "1": "documented", "2": "documented", "3": "documented", "4": "inferred", "5": "documented", "6": "documented", "7": "documented", "8": "partially-documented", "9": "partially-documented", "10": "documented", "11": "documented", "12": "third-party-confirmed" },
+    ascsComposite: 8.5,
+    architectureProfile: { "erpCoupling": "Native / Deep Transactional", "reasoningEngine": "Oracle AI Agent Studio & Fusion Claw (multi-vendor LLMs)", "agenticTier": "Autonomous Multi-Step" },
+    workloadFit: { "idealDeployment": "Enterprises running Oracle Fusion ERP/SCM that want sales AI grounded in order, billing, and supply data on one data model.", "keyTradeOff": "Strongest inside an all-Oracle estate; usability, implementation effort, and metered AI Units weigh on mixed-vendor buyers." },
   },
   {
     slug: "gong",
@@ -1279,106 +1404,6 @@ export const VENDORS: Vendor[] = [
     workloadFit: { "idealDeployment": "Small businesses seeking straightforward contact management and automated marketing drip campaigns.", "keyTradeOff": "Limited enterprise security controls and zero operational ERP integration." },
   },
   {
-    slug: "salezx",
-    name: "Salezx",
-    hidden: true,
-    tagline: "Enterprise AI CRM & SFA Platform — A Zoxima Solutions Company",
-    category: "AI Revenue Operations",
-    founded: 2018,
-    hq: "New Delhi / Noida, India",
-    website: "https://www.salezx.com",
-    rating: 4.2,
-    reviewCount: 0,
-    pricing: "Enterprise — Custom pricing",
-    freeTrial: false,
-    bestFor: ["Cross-system CRM + ERP sales teams", "AI-first revenue operations", "Enterprise B2B sales"],
-    pros: [
-      "Built by Zoxima Solutions — backed by enterprise Salesforce and CRM consulting pedigree",
-      "Agentic AI architecture for autonomous multi-step sales workflows",
-      "Cross-system reasoning across CRM, ERP, and marketing platforms",
-      "Native integration with SAP, Oracle, and NetSuite ERP systems",
-      "Specialized in Sales Force Automation (SFA) and Dealer Management Systems (DMS)",
-    ],
-    cons: [
-      "Currently awaiting independent community CXO review submissions on Reviews CXO",
-      "Integration marketplace still growing with fewer pre-built connectors",
-      "Limited brand recognition in traditional US enterprise procurement",
-      "Requires organizational readiness for autonomous AI agent workflows",
-    ],
-    features: ["Agentic AI Agents", "Cross-System Reasoning", "ERP Data Integration", "AI Account Health Scoring", "Automated Deal Rooms", "Revenue Intelligence", "Workflow Automation", "Meeting Prep AI"],
-    integrations: ["Salesforce", "HubSpot", "SAP", "Oracle", "Microsoft Dynamics", "Slack", "Marketo", "Pardot"],
-    certifications: ["SOC 2 Type II", "ISO 27001", "GDPR"],
-    deployment: ["Cloud (SaaS)", "Hybrid"],
-    ascsScores: { "1": 9.5, "2": 8.4, "3": 9.2, "4": 8.6, "5": 8.5, "6": 8.6, "7": 8.2, "8": 8.6, "9": 8.5, "10": 8.2, "11": 6.8, "12": 5.5 },
-    ascsEvidence: { "1": "observed", "2": "observed", "3": "observed", "4": "observed", "5": "observed", "6": "observed", "7": "documented", "8": "documented", "9": "observed", "10": "documented", "11": "documented", "12": "third-party-confirmed" },
-    ascsComposite: 8.4,
-    architectureProfile: { "erpCoupling": "Native / Deep Transactional", "reasoningEngine": "Salezx Autonomous Operational Reasoning Kernel", "agenticTier": "Autonomous Multi-Step" },
-    workloadFit: { "idealDeployment": "Industrial, manufacturing, distribution, and complex B2B enterprises requiring real-time ERP operational grounding (inventory, pricing matrices, margin constraints) in sales workflows.", "keyTradeOff": "Emerging challenger with a smaller market footprint than 25-year legacy incumbents; fewer off-the-shelf third-party marketing connectors." },
-    analystEvaluation: {
-      editorialNarrative: "Salezx is an enterprise AI CRM and Sales Force Automation (SFA) platform built by Zoxima Solutions, an enterprise CRM and Salesforce consulting firm. It is architected specifically for cross-system reasoning across CRM and ERP systems (SAP, Oracle, NetSuite) in industrial, manufacturing, distribution, and B2B workflows. Unlike legacy CRM overlays, Salezx focuses on operational grounding—such as inventory, pricing matrices, and margin constraints—while carrying the trade-offs of a newer entrant: a smaller third-party marketplace, custom enterprise pricing, and zero independent community reviews on Reviews CXO to date.",
-      idealEnterpriseWorkloads: [
-        "Industrial, manufacturing, and distribution sales teams needing live ERP operational grounding",
-        "Organizations running Sales Force Automation (SFA) and Dealer Management Systems (DMS)",
-        "Enterprises connecting existing CRMs (Salesforce, Dynamics 365) with SAP, Oracle, or NetSuite"
-      ],
-      knownLimitations: [
-        "Currently awaiting independent community CXO review submissions on Reviews CXO (0 verified reviews)",
-        "Smaller integration marketplace with fewer off-the-shelf third-party marketing connectors than legacy incumbents",
-        "Lower brand recognition in traditional US enterprise procurement compared to Salesforce or Microsoft",
-        "Custom enterprise pricing without publicly listed per-seat tiers"
-      ],
-      coreStrengths: [
-        "Native transactional ERP coupling across SAP, Oracle, and NetSuite",
-        "Autonomous multi-step agentic workflows for cross-system CRM and ERP reasoning",
-        "Specialized Sales Force Automation (SFA) and Dealer Management System (DMS) capabilities",
-        "Backed by Zoxima Solutions' enterprise Salesforce, MCP, and ERP delivery pedigree"
-      ]
-    },
-    aiCapabilities: {
-      assessment: "Built around the Salezx Autonomous Operational Reasoning Kernel, supporting multi-step agentic workflows grounded in both CRM records and live ERP operational data.",
-      strengths: [
-        "Cross-system reasoning combining CRM pipeline data with ERP inventory, pricing, and margin constraints",
-        "Autonomous multi-step sales workflows, AI account health scoring, and automated deal rooms",
-        "Cloud (SaaS) and Hybrid deployment options"
-      ],
-      weaknesses: [
-        "Requires organizational readiness for autonomous AI agent workflows",
-        "Smaller third-party connector ecosystem than mature enterprise marketplaces"
-      ],
-      governance: "Documented SOC 2 Type II, ISO 27001, and GDPR compliance."
-    },
-    pricingDetails: {
-      model: "Enterprise — Custom pricing (no public self-serve or per-seat pricing tiers published).",
-      breakdown: [
-        { component: "Enterprise Platform", price: "Custom quote (contact vendor)" }
-      ],
-      tcoConsiderations: [
-        "Evaluated for organizations seeking cross-system CRM + ERP reasoning without replacing existing ERP systems",
-        "Custom enterprise pricing requires direct vendor scoping and contract negotiation"
-      ],
-      uncertainty: "Public per-seat pricing and add-on rates are not published; buyers must request custom quotes."
-    },
-    evidenceSources: [
-      { title: "Salezx Enterprise Architecture & Agentic Core", type: "Official", description: "Technical specifications on multi-agent orchestration and ERP workflow grounding.", url: "https://www.salezx.com/architecture" },
-      { title: "Salezx Multi-Source Context Grounding", type: "Official", description: "Documentation on combining CRM pipeline data with ERP inventory, pricing, and margin telemetry.", url: "https://www.salezx.com/grounding" },
-      { title: "Salezx Enterprise Integration Kernel", type: "Official", description: "Connector specifications for SAP, Oracle, NetSuite, Salesforce, and Microsoft Dynamics.", url: "https://www.salezx.com/integrations" },
-      { title: "Salezx Security, SOC 2 & Isolation", type: "Official", description: "SOC 2 Type II, ISO 27001, and GDPR compliance specifications.", url: "https://www.salezx.com/security" }
-    ],
-    parentCompany: {
-      name: "Zoxima Solutions",
-      website: "https://zoxima.com",
-      relationship: "Parent Company & Enterprise Delivery Partner",
-      description: "Established Enterprise AI transformation and Salesforce CRM consulting firm specializing in Sales Force Automation (SFA), Dealer Management Systems (DMS), and complex multi-agent ERP integrations across Manufacturing, FMCG, and Healthcare.",
-      services: [
-        "Salesforce CRM Consulting & Implementation",
-        "Multi-Agent AI & MCP Architectures",
-        "Sales Force Automation (SFA)",
-        "Dealer Management Systems (DMS)",
-        "SAP & Oracle ERP Workflows"
-      ]
-    }
-  },
-  {
     slug: "panda-doc",
     name: "PandaDoc",
     hidden: true,
@@ -1494,7 +1519,10 @@ export const VENDORS: Vendor[] = [
     },
     customerSentiment: {
       aggregateRatings: [
-        { platform: "Gartner Peer Insights", rating: "4.4/5", reviewCount: "3,731", notes: "Strong review volume for enterprise AI tool" },
+        { platform: "G2", rating: "4.3/5", reviewCount: "1,738", notes: "Salesforce Agentforce listing; no standalone Einstein listing" },
+        { platform: "Gartner Peer Insights", rating: "4.3/5", reviewCount: "78", notes: "Salesforce Agentforce" },
+        { platform: "TrustRadius", rating: "8/10", reviewCount: "38", notes: "Agentforce; thin review volume" },
+        { platform: "Gartner Peer Insights (Einstein)", rating: "4.2/5", reviewCount: "52", notes: "Legacy Einstein listing; context only", excludeFromAverage: true },
         { platform: "Gartner Magic Quadrant", rating: "Leader", reviewCount: "N/A", notes: "December 2025 positioning" },
         { platform: "Reddit r/salesforce", rating: "Active", reviewCount: "30,000+", notes: "Mixed — strong community with active AI discussions" },
       ],
@@ -1588,9 +1616,11 @@ export const VENDORS: Vendor[] = [
     },
     customerSentiment: {
       aggregateRatings: [
-        { platform: "Gartner Peer Insights", rating: "4.3/5", reviewCount: "62", notes: "Thin review volume" },
-        { platform: "G2 (M365 Copilot)", rating: "4.4/5", reviewCount: "291", notes: "Covers full M365 Copilot, not Sales-specific" },
-        { platform: "Capterra (M365 Copilot)", rating: "4.5/5", reviewCount: "24", notes: "Very small sample size" },
+        { platform: "G2", rating: "4.2/5", reviewCount: "21", notes: "Copilot for Sales listing; small sample" },
+        { platform: "Gartner Peer Insights", rating: "4.2/5", reviewCount: "67", notes: "Microsoft Copilot for Sales" },
+        { platform: "G2 (Microsoft 365 Copilot)", rating: "4.3/5", reviewCount: "1,242", notes: "Broader M365 Copilot listing; context only", excludeFromAverage: true },
+        { platform: "Gartner Peer Insights (Microsoft 365 Copilot)", rating: "4.4/5", reviewCount: "1,006", notes: "Broader M365 Copilot listing; context only", excludeFromAverage: true },
+        { platform: "TrustRadius (Microsoft 365 Copilot)", rating: "8.2/10", reviewCount: "283", notes: "No Copilot for Sales listing; context only", excludeFromAverage: true },
       ],
       positiveThemes: [
         "Workflow Integration — ability to access CRM data without leaving Outlook or Teams is consistently praised",
@@ -1682,7 +1712,9 @@ export const VENDORS: Vendor[] = [
     },
     customerSentiment: {
       aggregateRatings: [
-        { platform: "Gartner Peer Insights", rating: "4.1/5", reviewCount: "~2,100", notes: "Covers broader SAP BTP, not Joule-specific" },
+        { platform: "G2", rating: "4.1/5", reviewCount: "173", notes: "Joule listing" },
+        { platform: "Gartner Peer Insights", rating: "4.3/5", reviewCount: "56", notes: "Joule listing" },
+        { platform: "TrustRadius", rating: "8/10", reviewCount: "371", notes: "Joule listing" },
         { platform: "SAP Community", rating: "Active", reviewCount: "257,461 posts", notes: "Active but mixed — many discussions of limitations" },
         { platform: "Reddit r/sap", rating: "Active", reviewCount: "N/A", notes: "Mixed — frustration with Joule limitations" },
       ],
@@ -1738,6 +1770,36 @@ export function getVendorBySlug(slug: string): Vendor | undefined {
   return VENDORS.find((v) => v.slug === slug);
 }
 
+/**
+ * Look up a vendor for public-facing pages. Returns undefined for hidden
+ * vendors so their routes 404 instead of rendering.
+ */
+export function getPublicVendorBySlug(slug: string): Vendor | undefined {
+  const vendor = getVendorBySlug(slug);
+  return vendor && !vendor.hidden ? vendor : undefined;
+}
+
+/**
+ * Canonical list of pre-rendered head-to-head comparison pages
+ * (/compare/{a}-vs-{b}). Shared by the compare route and the sitemap.
+ */
+export const COMPARISON_PAIRS: ReadonlyArray<readonly [string, string]> = [
+  ["salesforce", "microsoft-dynamics-365"],
+  ["salesforce", "salesforce-einstein"],
+  ["salesforce", "microsoft-copilot"],
+  ["salesforce", "sap-joule"],
+  ["microsoft-dynamics-365", "salesforce-einstein"],
+  ["microsoft-dynamics-365", "microsoft-copilot"],
+  ["microsoft-dynamics-365", "sap-joule"],
+  ["salesforce-einstein", "microsoft-copilot"],
+  ["salesforce-einstein", "sap-joule"],
+  ["microsoft-copilot", "sap-joule"],
+  ["sap-joule", "microsoft-dynamics-365"],
+  ["oracle", "sap-joule"],
+  ["oracle", "microsoft-dynamics-365"],
+  ["oracle", "salesforce"],
+];
+
 export function getVendorsByCategory(category: string): Vendor[] {
   return VENDORS.filter((v) => v.category === category);
 }
@@ -1760,6 +1822,64 @@ export function computeAscsComposite(scores: Record<number, number>): number {
     total += (scores[i] ?? 0) * weights[i];
   }
   return Number(total.toFixed(1));
+}
+
+/**
+ * Customer rating aggregation (see /about/methodology, "Customer Rating Aggregation").
+ *
+ * The published star rating is the simple (unweighted) mean of the overall
+ * ratings on these independent B2B review platforms, normalized to a 5-point
+ * scale and rounded to one decimal. The published review count is the sum of
+ * the review counts on the same platforms.
+ *
+ * Excluded by rule: consumer-review sites (e.g. Trustpilot), communities and
+ * forums, analyst positionings (e.g. Magic Quadrant), and Software Advice /
+ * GetApp, which syndicate Capterra's review pool and would double-count it.
+ */
+export const RATING_SOURCES = ["G2", "Capterra", "Gartner Peer Insights", "TrustRadius"] as const;
+
+function ratingSourceFor(platform: string): (typeof RATING_SOURCES)[number] | undefined {
+  const p = platform.trim().toLowerCase();
+  return RATING_SOURCES.find((s) => p === s.toLowerCase() || p.startsWith(`${s.toLowerCase()} `));
+}
+
+/** "4.4/5" → 4.4, "8.1/10" → 4.05; anything non-numeric → null. */
+function ratingOutOfFive(rating: string): number | null {
+  const m = rating.match(/^\s*(\d+(?:\.\d+)?)\s*\/\s*(5|10)\b/);
+  if (!m) return null;
+  const value = parseFloat(m[1]);
+  return m[2] === "10" ? value / 2 : value;
+}
+
+/** First number in strings like "25,877", "5,800+", "~2,100"; null if none. */
+function reviewCountOf(count: string): number | null {
+  const m = count.replace(/,/g, "").match(/\d+/);
+  return m ? parseInt(m[0], 10) : null;
+}
+
+/** True when a customerSentiment.aggregateRatings row counts toward the published average. */
+export function isAveragedRatingRow(row: { platform: string; rating: string; excludeFromAverage?: boolean }): boolean {
+  return !row.excludeFromAverage && !!ratingSourceFor(row.platform) && ratingOutOfFive(row.rating) !== null;
+}
+
+export interface AggregateRating {
+  rating: number;
+  reviewCount: number;
+  sources: string[];
+}
+
+export function computeAggregateRating(vendor: Pick<Vendor, "customerSentiment">): AggregateRating | null {
+  const rows = (vendor.customerSentiment?.aggregateRatings ?? [])
+    .filter(isAveragedRatingRow)
+    .map((r) => ({ source: ratingSourceFor(r.platform), score: ratingOutOfFive(r.rating), count: reviewCountOf(r.reviewCount) }))
+    .filter((r): r is { source: (typeof RATING_SOURCES)[number]; score: number; count: number | null } => !!r.source && r.score !== null);
+  if (rows.length === 0) return null;
+  const mean = rows.reduce((sum, r) => sum + r.score, 0) / rows.length;
+  return {
+    rating: Math.round(mean * 10) / 10,
+    reviewCount: rows.reduce((sum, r) => sum + (r.count ?? 0), 0),
+    sources: rows.map((r) => r.source),
+  };
 }
 
 export function getTopAscsVendors(limit = 10): Vendor[] {
@@ -1821,30 +1941,24 @@ export function getVendorDocumentationSources(vendor: Vendor): DocumentationSour
         description: "Independent audit reports, FedRAMP High, ISO 27001, and SOC compliance certifications.",
       },
     ],
-    salezx: [
+    oracle: [
       {
-        title: "Salezx Enterprise Architecture & Grounding Protocol",
-        url: "https://www.salezx.com/architecture",
-        type: "Architecture Spec",
-        description: "Technical benchmark documentation detailing native SAP, Oracle, and NetSuite table ingestion mechanisms.",
-      },
-      {
-        title: "Salezx Multi-Source Context Grounding Spec",
-        url: "https://www.salezx.com/grounding",
-        type: "Lab Benchmark",
-        description: "Empirical retrieval latency and cross-system context consistency validation protocol.",
-      },
-      {
-        title: "Salezx Enterprise Integration Kernel",
-        url: "https://www.salezx.com/integrations",
+        title: "Oracle Fusion Cloud Sales Documentation",
+        url: "https://docs.oracle.com/en/cloud/saas/sales/index.html",
         type: "Official Docs",
-        description: "Platform guides for operational quote-to-cash workflow triggers, margin guardrails, and role governance.",
+        description: "Implementation, configuration, and release documentation for Oracle Sales and AI agents.",
       },
       {
-        title: "Salezx Security, SOC 2 & Isolation Standards",
-        url: "https://www.salezx.com/security",
+        title: "Oracle Integration: SAP and Salesforce Adapters",
+        url: "https://docs.oracle.com/en/cloud/paas/integration-cloud/sap-adapter/using-sap-adapter-oracle-integration-generation-2.pdf",
+        type: "API Reference",
+        description: "Adapter documentation for connecting Fusion Applications to non-Oracle CRM and ERP systems.",
+      },
+      {
+        title: "Oracle Cloud Compliance",
+        url: "https://www.oracle.com/corporate/cloud-compliance/",
         type: "Trust Center",
-        description: "SOC 2 Type II compliance specifications, AES-256 tenant data isolation, and audit trail logs.",
+        description: "Compliance attestations matrix for Oracle cloud services and applications.",
       },
     ],
     "sap-joule": [
@@ -1974,4 +2088,15 @@ export function getVisibleVendors(): Vendor[] {
  */
 export function getAllVendors(): Vendor[] {
   return VENDORS;
+}
+
+// Published ratings are derived from each vendor's sourced review-platform
+// ratings (see computeAggregateRating). Vendors without sourced ratings keep
+// their stored values; they are hidden until they have been researched.
+for (const vendor of VENDORS) {
+  const aggregate = computeAggregateRating(vendor);
+  if (aggregate) {
+    vendor.rating = aggregate.rating;
+    vendor.reviewCount = aggregate.reviewCount;
+  }
 }

@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getVisibleVendors, getVendorBySlug, getVendorDocumentationSources } from "@/lib/vendors";
+import { getVisibleVendors, getPublicVendorBySlug, getVendorDocumentationSources, isAveragedRatingRow } from "@/lib/vendors";
 import { getReviewsByVendor, getCxOById, CASE_STUDIES, ProjectReview, CxOProfile } from "@/lib/reviews";
 import { getQuestionsByVendor } from "@/lib/questions";
 import { getApprovedSubmittedReviewsForVendor } from "@/lib/db-queries";
@@ -20,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const vendor = getVendorBySlug(slug);
+  const vendor = getPublicVendorBySlug(slug);
   if (!vendor) return { title: "Not Found" };
   const detailedTitle = `${vendor.name} Review & ASCS (${vendor.ascsComposite}/10)`;
   const seoTitle =
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function VendorPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const vendor = getVendorBySlug(slug);
+  const vendor = getPublicVendorBySlug(slug);
   if (!vendor) notFound();
 
   const docSources = getVendorDocumentationSources(vendor);
@@ -339,7 +339,32 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
               <h3 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">Customer & Market Evidence</h3>
               <div className="space-y-3">
-                <div>
+                {vendor.customerSentiment?.aggregateRatings?.length ? (
+                  <div>
+                    <div className="flex items-baseline justify-between mb-1">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-foreground">Customer Ratings</p>
+                      <span className="font-mono text-xs font-black text-primary">
+                        {vendor.rating.toFixed(1)}/5
+                        <span className="ml-1 font-medium text-muted">({vendor.reviewCount.toLocaleString("en-US")} reviews)</span>
+                      </span>
+                    </div>
+                    <ul className="space-y-0.5 text-[11px] text-muted">
+                      {vendor.customerSentiment.aggregateRatings.map((r) => {
+                        const averaged = isAveragedRatingRow(r);
+                        return (
+                          <li key={r.platform} className={`flex items-center justify-between gap-2 ${averaged ? "" : "opacity-60"}`}>
+                            <span className="truncate">{r.platform}{averaged ? "" : " (context only)"}</span>
+                            <span className="font-mono shrink-0">{r.rating}{r.reviewCount ? ` · ${r.reviewCount}` : ""}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <Link href="/about/methodology#customer-ratings" className="mt-1 inline-block text-[10px] font-bold text-primary hover:underline">
+                      How ratings are calculated →
+                    </Link>
+                  </div>
+                ) : null}
+                <div className={vendor.customerSentiment?.aggregateRatings?.length ? "border-t border-border pt-2" : ""}>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-success mb-1">Positive Themes</p>
                   <ul className="space-y-1 text-xs text-muted leading-relaxed">
                     {(vendor.customerSentiment?.positiveThemes || ["Data collection in progress"]).slice(0, 3).map(t => (

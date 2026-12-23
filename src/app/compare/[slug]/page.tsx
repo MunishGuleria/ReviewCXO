@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getAllVendors, getVendorBySlug } from "@/lib/vendors";
+import { COMPARISON_PAIRS, getPublicVendorBySlug } from "@/lib/vendors";
 import { ASCS_DIMENSIONS, EVIDENCE_TYPES } from "@/lib/site";
 import { StarRating } from "@/components/ui/StarRating";
 import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
@@ -13,21 +13,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const pairs = [
-    ["salesforce", "microsoft-dynamics-365"],
-    ["salesforce", "salesforce-einstein"],
-    ["salesforce", "microsoft-copilot"],
-    ["salesforce", "sap-joule"],
-    ["microsoft-dynamics-365", "salesforce-einstein"],
-    ["microsoft-dynamics-365", "microsoft-copilot"],
-    ["microsoft-dynamics-365", "sap-joule"],
-    ["salesforce-einstein", "microsoft-copilot"],
-    ["salesforce-einstein", "sap-joule"],
-    ["microsoft-copilot", "sap-joule"],
-    ["sap-joule", "microsoft-dynamics-365"],
-  ];
-
-  return pairs.map(([a, b]) => ({
+  return COMPARISON_PAIRS.map(([a, b]) => ({
     slug: `${a}-vs-${b}`,
   }));
 }
@@ -37,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const parts = slug.split("-vs-");
   if (parts.length !== 2) return { title: "Comparison Not Found" };
 
-  const vendorA = getVendorBySlug(parts[0]);
-  const vendorB = getVendorBySlug(parts[1]);
+  const vendorA = getPublicVendorBySlug(parts[0]);
+  const vendorB = getPublicVendorBySlug(parts[1]);
 
   if (!vendorA || !vendorB) {
     return { title: "Comparison Not Found" };
@@ -49,11 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: withBrand.length <= 60 ? { absolute: withBrand } : { absolute: plainPair },
     description: `Detailed enterprise evaluation of ${vendorA.name} (ASCS ${vendorA.ascsComposite}/10) vs ${vendorB.name} (ASCS ${vendorB.ascsComposite}/10). Benchmarks across ERP connectivity, agentic autonomy, and reasoning quality.`,
-    alternates: { canonical: `https://reviewscxo.com/compare/${vendorA.slug}-vs-${vendorB.slug}` },
+    alternates: { canonical: `https://www.reviewscxo.com/compare/${vendorA.slug}-vs-${vendorB.slug}` },
     openGraph: {
       title: `${vendorA.name} vs ${vendorB.name} — Comparison`,
       description: `Enterprise evaluation of ${vendorA.name} vs ${vendorB.name}.`,
-      url: `https://reviewscxo.com/compare/${vendorA.slug}-vs-${vendorB.slug}`,
+      url: `https://www.reviewscxo.com/compare/${vendorA.slug}-vs-${vendorB.slug}`,
       siteName: "Reviews CXO",
       locale: "en_US",
       type: "website",
@@ -66,8 +52,8 @@ export default async function ComparisonDetailPage({ params }: Props) {
   const parts = slug.split("-vs-");
   if (parts.length !== 2) notFound();
 
-  const vA = getVendorBySlug(parts[0]);
-  const vB = getVendorBySlug(parts[1]);
+  const vA = getPublicVendorBySlug(parts[0]);
+  const vB = getPublicVendorBySlug(parts[1]);
 
   if (!vA || !vB) notFound();
 
@@ -76,16 +62,16 @@ export default async function ComparisonDetailPage({ params }: Props) {
     "@type": "Article",
     headline: `${vA.name} vs ${vB.name} — ASCS Architecture & Benchmark Comparison`,
     description: `Enterprise evaluation of ${vA.name} vs ${vB.name} across 12 ASCS dimensions.`,
-    url: `https://reviewscxo.com/compare/${slug}`,
+    url: `https://www.reviewscxo.com/compare/${slug}`,
     author: {
       "@type": "Organization",
       name: "Reviews CXO",
-      url: "https://reviewscxo.com",
+      url: "https://www.reviewscxo.com",
     },
     publisher: {
       "@type": "Organization",
       name: "Reviews CXO",
-      url: "https://reviewscxo.com",
+      url: "https://www.reviewscxo.com",
     },
   };
 

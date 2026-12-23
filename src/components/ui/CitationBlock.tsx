@@ -10,7 +10,7 @@ export function CitationBlock({
   authors = "Reviews CXO Research Lab",
   title,
   date,
-  url = "https://reviewscxo.com",
+  url = "https://www.reviewscxo.com",
   version,
 }: CitationBlockProps) {
   return (

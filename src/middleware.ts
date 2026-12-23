@@ -1,16 +1,14 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { jwtVerify } from 'jose'
-
-const SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || process.env.ADMIN_AUTH_TOKEN || "fallback-dev-secret-change-in-production"
-)
+import { getJwtSecret } from '@/lib/jwt-secret'
 
 async function getUserFromRequest(request: NextRequest) {
   const token = request.cookies.get('auth_token')?.value
-  if (!token) return null
+  const secret = getJwtSecret()
+  if (!token || !secret) return null
   try {
-    const { payload } = await jwtVerify(token, SECRET, { algorithms: ['HS256'] })
+    const { payload } = await jwtVerify(token, secret, { algorithms: ['HS256'] })
     return {
       id: payload.id as string,
       email: payload.email as string,

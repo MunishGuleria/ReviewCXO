@@ -2,7 +2,7 @@
 
 # Reviews CXO
 
-### AI Enterprise Sales Research Platforms
+### AI Enterprise Sales Research Platform
 
 Independent, evidence-based research on enterprise AI sales platforms for CTOs, CIOs, and procurement teams evaluating AI that connects CRM and ERP into real workflows.
 

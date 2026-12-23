@@ -129,7 +129,7 @@ export function QuestionsExplorer({ questions }: QuestionsExplorerProps) {
           paginatedQuestions.map((q) => (
             <article
               key={q.id}
-              className="group rounded-xl border border-border bg-surface p-5 transition-all hover:border-primary/40 hover:shadow-sm"
+              className="group relative cursor-pointer rounded-xl border border-border bg-surface p-5 transition-all hover:border-primary/40 hover:shadow-sm focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -143,7 +143,13 @@ export function QuestionsExplorer({ questions }: QuestionsExplorerProps) {
                 </div>
 
                 <h2 className="text-lg font-black text-foreground group-hover:text-primary transition-colors leading-snug">
-                  {q.title}
+                  {/* Stretched link: its ::after overlay makes the whole card clickable */}
+                  <Link
+                    href={`/questions/${q.slug}`}
+                    className="outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                  >
+                    {q.title}
+                  </Link>
                 </h2>
 
                 <p className="text-sm text-muted leading-relaxed line-clamp-2">{q.excerpt}</p>
@@ -162,16 +168,6 @@ export function QuestionsExplorer({ questions }: QuestionsExplorerProps) {
                       day: "numeric",
                     })}
                   </time>
-                </div>
-
-                <div className="pt-2">
-                  <Link
-                    href={`/questions/${q.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-alt px-4 py-2 text-xs font-bold text-foreground hover:border-primary/40 hover:text-primary transition-colors"
-                  >
-                    Read Analysis
-                    <span className="text-muted">→</span>
-                  </Link>
                 </div>
               </div>
             </article>

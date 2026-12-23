@@ -1,15 +1,16 @@
 import { Metadata } from "next";
 import { ASCS_DIMENSIONS, SCORING_RUBRIC, EVIDENCE_TYPES } from "@/lib/site";
+import { RATING_SOURCES } from "@/lib/vendors";
 
 export const metadata: Metadata = {
   title: "Methodology",
   description:
     "The ASCS (AI Sales Capability Score) framework — a 12-dimension evaluation methodology for enterprise AI sales platforms.",
-  alternates: { canonical: "https://reviewscxo.com/about/methodology" },
+  alternates: { canonical: "https://www.reviewscxo.com/about/methodology" },
   openGraph: {
     title: "ASCS Research Methodology",
     description: "12-dimension evaluation methodology for enterprise AI sales platforms.",
-    url: "https://reviewscxo.com/about/methodology",
+    url: "https://www.reviewscxo.com/about/methodology",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "article",
@@ -277,7 +278,7 @@ export default function MethodologyPage() {
         </section>
 
         {/* ── 08: Reproducibility & Peer Review ── */}
-        <section>
+        <section className="mb-14">
           <div className="flex items-center gap-2 mb-4">
             <span className="flex h-6 w-6 items-center justify-center rounded bg-primary/10 text-[10px] font-bold text-primary">08</span>
             <div className="h-px flex-1 bg-border/60" />
@@ -309,6 +310,39 @@ export default function MethodologyPage() {
               </div>
               <p className="text-xs leading-relaxed text-muted">
                 Reviewed by 2–3 domain experts before publication. Audits for bias, ensures methodological rigor, and signs off before release.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 09: Customer Rating Aggregation ── */}
+        <section id="customer-ratings">
+          <div className="flex items-center gap-2 mb-4">
+            <span className="flex h-6 w-6 items-center justify-center rounded bg-primary/10 text-[10px] font-bold text-primary">09</span>
+            <div className="h-px flex-1 bg-border/60" />
+          </div>
+          <h2 className="text-xl font-black text-foreground tracking-tight mb-2">Customer Rating Aggregation</h2>
+          <p className="text-sm text-muted mb-6 max-w-xl">
+            The star rating shown on each platform profile is separate from the ASCS score. It summarizes what verified customers report on independent B2B review platforms.
+          </p>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-lg border border-border/80 bg-surface p-5">
+              <h3 className="text-sm font-bold text-foreground mb-2">Sources</h3>
+              <p className="text-xs leading-relaxed text-muted">
+                {RATING_SOURCES.join(", ")}. Each platform&apos;s overall rating for the specific product listing is cited on the profile.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border/80 bg-surface p-5">
+              <h3 className="text-sm font-bold text-foreground mb-2">Calculation</h3>
+              <p className="text-xs leading-relaxed text-muted">
+                Simple (unweighted) average of the available platform ratings, normalized to a 5-point scale (TrustRadius scores out of 10 are halved) and rounded to one decimal. The review count is the total across the same platforms.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border/80 bg-surface p-5">
+              <h3 className="text-sm font-bold text-foreground mb-2">Exclusions</h3>
+              <p className="text-xs leading-relaxed text-muted">
+                Consumer-review sites (e.g. Trustpilot), forums and communities, and analyst positionings are shown for context but not averaged. Software Advice and GetApp share Capterra&apos;s review pool, so they are excluded to avoid double-counting.
               </p>
             </div>
           </div>

@@ -2,10 +2,8 @@ import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import supabase from "./db";
 import crypto from "crypto";
+import { getJwtSecret } from "./jwt-secret";
 
-const SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || process.env.ADMIN_AUTH_TOKEN || "fallback-dev-secret-change-in-production"
-);
 const ALG = "HS256";
 
 export interface UserPayload {
@@ -61,16 +59,20 @@ export async function createUser(email: string, name: string, passwordHash: stri
 }
 
 export async function createToken(user: UserPayload): Promise<string> {
+  const secret = getJwtSecret();
+  if (!secret) throw new Error("JWT_SECRET is not configured");
   return new SignJWT({ ...user })
     .setProtectedHeader({ alg: ALG })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(SECRET);
+    .sign(secret);
 }
 
 export async function verifyToken(token: string): Promise<UserPayload | null> {
+  const secret = getJwtSecret();
+  if (!secret) return null;
   try {
-    const { payload } = await jwtVerify(token, SECRET, { algorithms: [ALG] });
+    const { payload } = await jwtVerify(token, secret, { algorithms: [ALG] });
     return {
       id: payload.id as string,
       email: payload.email as string,

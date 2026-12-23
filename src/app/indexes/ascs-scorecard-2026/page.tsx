@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: "ASCS Scorecard 2026",
   description:
     "Composite ASCS scores for all evaluated enterprise AI sales platforms.",
-  alternates: { canonical: "https://reviewscxo.com/indexes/ascs-scorecard-2026" },
+  alternates: { canonical: "https://www.reviewscxo.com/indexes/ascs-scorecard-2026" },
   openGraph: {
     title: "ASCS Scorecard 2026",
     description: "Composite ASCS scores for all evaluated platforms.",
-    url: "https://reviewscxo.com/indexes/ascs-scorecard-2026",
+    url: "https://www.reviewscxo.com/indexes/ascs-scorecard-2026",
     siteName: "Reviews CXO",
     locale: "en_US",
     type: "article",
@@ -20,33 +20,14 @@ export const metadata: Metadata = {
 };
 
 export default function ASCSScorecardPage() {
-  const vendorScores = [
-    {
-      name: "Microsoft Dynamics 365",
-      composite: "8.9",
-      scores: [9.5, 9.2, 9.0, 9.0, 8.8, 8.5, 8.5, 9.5, 8.0, 8.5, 9.0, 9.0],
-    },
-    {
-      name: "Salesforce",
-      composite: "8.7",
-      scores: [7.2, 9.8, 8.2, 8.8, 9.4, 8.8, 7.5, 9.9, 8.2, 7.8, 9.9, 9.9],
-    },
-    {
-      name: "Microsoft Copilot for Sales",
-      composite: "8.7",
-      scores: [8.5, 9.0, 8.5, 9.0, 8.0, 7.5, 8.0, 9.5, 8.5, 9.0, 9.0, 9.0],
-    },
-    {
-      name: "Salesforce Einstein AI",
-      composite: "8.6",
-      scores: [7.0, 9.5, 8.5, 9.0, 9.0, 8.5, 7.5, 9.5, 8.0, 7.5, 9.5, 9.5],
-    },
-    {
-      name: "SAP Joule",
-      composite: "8.5",
-      scores: [9.5, 7.0, 8.0, 8.5, 7.5, 7.0, 7.0, 9.5, 7.5, 8.0, 8.0, 8.5],
-    },
-  ];
+  const vendorScores = [...getVisibleVendors()]
+    .sort((a, b) => b.ascsComposite - a.ascsComposite)
+    .map((v) => ({
+      slug: v.slug,
+      name: v.name,
+      composite: v.ascsComposite.toFixed(1),
+      scores: ASCS_DIMENSIONS.map((d) => v.ascsScores[d.number] ?? 0),
+    }));
 
   return (
     <>
@@ -65,7 +46,7 @@ export default function ASCSScorecardPage() {
               <h2 className="mt-1 text-2xl font-black text-foreground">12-Dimension Evaluation Scorecard</h2>
             </div>
             <span className="rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-mono font-bold text-primary">
-              5 Core Benchmark Platforms
+              {vendorScores.length} Core Benchmark Platforms
             </span>
           </div>
 
@@ -84,10 +65,10 @@ export default function ASCSScorecardPage() {
               </thead>
               <tbody>
                 {vendorScores.map((v) => (
-                  <tr key={v.name}>
+                  <tr key={v.slug}>
                     <td className="font-bold">
                       <Link
-                        href={`/vendors/${v.name.toLowerCase()}`}
+                        href={`/vendors/${v.slug}`}
                         className="text-foreground hover:text-primary transition-colors"
                       >
                         {v.name}

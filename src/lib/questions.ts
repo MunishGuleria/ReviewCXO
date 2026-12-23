@@ -82,7 +82,7 @@ Our ASCS framework evaluates platforms on AI Reasoning Quality (Dimension 4, 12%
       { title: "Salesforce Agentforce Production Reports", url: "https://www.cxtoday.com/crm/salesforce-says-agentforce-adoption-is-accelerating-but-enterprise-cx-readiness-remains-in-question" }
     ],
     relatedVendors: ["salesforce", "salesforce-einstein", "microsoft-copilot", "sap-joule"],
-    relatedArticles: ["/compare/salezx-vs-salesforce-erp-scenarios"]
+    relatedArticles: []
   },
   {
     id: "q2",
@@ -190,7 +190,7 @@ Our ASCS framework scores Einstein at 8.8 out of 10 on Explainability (Dimension
       { title: "Salesforce Einstein AI Architecture", url: "/vendors/salesforce-einstein" }
     ],
     relatedVendors: ["salesforce", "salesforce-einstein", "microsoft-copilot"],
-    relatedArticles: ["/compare/salezx-vs-salesforce-erp-scenarios"]
+    relatedArticles: []
   },
   {
     id: "q4",
@@ -589,24 +589,23 @@ Instead of choosing one vendor, build an AI orchestration layer that connects al
 4. Integration middleware (MuleSoft, Azure Integration Services, or SAP BTP) to connect AI outputs across platforms
 
 ### The Cross-System Reasoning Gap
-None of these vendors excels at cross-system reasoning, the ability to combine CRM, productivity, and ERP data in a single AI decision. This is the biggest architectural gap in enterprise AI today.
-
-Salezx: Purpose-built for cross-system reasoning across CRM and ERP. If manufacturing teams need AI that combines customer data with inventory and pricing, Salezx addresses this gap. ASCS score: 8.6 out of 10 on Cross-System Reasoning.
+Each vendor reasons well across data *inside its own ecosystem*. The gap is your stack: it spans three vendors. No single vendor's AI natively combines Salesforce CRM, Microsoft 365, and SAP ERP data in one AI decision without integration middleware. For a multi-vendor manufacturing enterprise, this is the biggest architectural gap.
 
 ### Evidence
-Our ASCS framework scores Cross-System Reasoning (Dimension 3) at 12% weight, the highest-weighted dimension. Salesforce scores 6.2 out of 10, Microsoft 5.8 out of 10, SAP 7.5 out of 10. No vendor exceeds 8 out of 10 on this critical dimension.`,
+Our ASCS framework weights Cross-System Reasoning (Dimension 3) at 12%, tied with AI Reasoning Quality as the highest-weighted dimension. Within their own ecosystems the vendors score strongly: Salesforce **8.2** out of 10 (Einstein 8.0), Microsoft Copilot **8.8** (Dynamics 365 9.0), and SAP Joule **8.8**. Those scores assume data that stays inside each vendor's platform; reasoning across all three platforms still depends on the orchestration layer described above.
+
+*Correction (December 23, 2026): An earlier version of this analysis listed Cross-System Reasoning scores (Salesforce 6.2, Microsoft 5.8, SAP 7.5) that did not match our published ASCS platform profiles. The scores and the related conclusion have been updated.*`,
     findings: [
       "No single vendor provides complete AI for manufacturing enterprises",
       "Salesforce excels at customer AI, Microsoft at productivity AI, SAP at operational AI",
-      "Cross-system reasoning is the biggest architectural gap in enterprise AI",
-      "AI orchestration layer connecting all three vendors is the recommended approach",
-      "Salezx addresses cross-system reasoning between CRM and ERP"
+      "Each vendor scores 8.0–9.0 on Cross-System Reasoning within its own ecosystem, but none natively reasons across a mixed Salesforce + Microsoft + SAP stack",
+      "AI orchestration layer connecting all three vendors is the recommended approach"
     ],
     sources: [
       { title: "ASCS Framework: Cross-System Reasoning", url: "/about/methodology" },
       { title: "Enterprise AI Architecture Patterns", url: "/compare/enterprise-ai-architecture-patterns" }
     ],
-    relatedVendors: ["salesforce", "microsoft-dynamics-365", "sap-joule", "salezx"],
+    relatedVendors: ["salesforce", "microsoft-dynamics-365", "sap-joule"],
     relatedArticles: ["/compare/erp-ai-vs-crm-copilots", "/compare/enterprise-ai-architecture-patterns"]
   },
   {
@@ -735,7 +734,6 @@ In Reviews CXO's ASCS framework, lock-in and upgrade exposure show up across **D
 
 - **Incumbent Suites (Salesforce, Microsoft Dynamics 365, SAP Joule):** Offer broad enterprise coverage, but buyers consistently report multi-year TCO growth, licensing tier shifts, and high switching friction once core sales and ERP processes are tightly coupled.
 - **Lower-TCO Alternatives (Zoho CRM):** Keep per-seat licensing lower for mid-market teams, though buyers still need to watch suite-level dependency.
-- **Decoupled Cross-System Layers (Salezx):** Built to connect existing CRMs (Salesforce, Dynamics 365) and ERPs (SAP, Oracle, NetSuite) without forcing a single-vendor rip-and-replace—though buyers should weigh its smaller connector marketplace, custom enterprise pricing, and early independent review count.
 
 ## The Bottom Line
 
@@ -752,7 +750,7 @@ The software tax won't disappear on its own, but it is negotiable. Teams that se
       { title: "Origina — The Software Tax Survey (October 2026, n=2,018)", url: "https://www.origina.com" },
       { title: "CIO.com — Enterprise Software Tax Reporting", url: "https://www.cio.com" }
     ],
-    relatedVendors: ["salesforce", "microsoft-dynamics-365", "sap-joule", "zoho-crm", "salezx"],
+    relatedVendors: ["salesforce", "microsoft-dynamics-365", "sap-joule", "zoho-crm"],
     relatedArticles: []
   },
   {

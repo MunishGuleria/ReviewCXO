@@ -1,5 +1,5 @@
 import { permanentRedirect } from "next/navigation";
-import { getVendorBySlug } from "@/lib/vendors";
+import { getPublicVendorBySlug } from "@/lib/vendors";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -7,7 +7,7 @@ interface Props {
 
 export default async function ITCompanyPage({ params }: Props) {
   const { slug } = await params;
-  const vendor = getVendorBySlug(slug);
+  const vendor = getPublicVendorBySlug(slug);
   if (vendor) {
     permanentRedirect(`/vendors/${vendor.slug}`);
   }

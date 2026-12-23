@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StarRating } from "@/components/ui/StarRating";
-import { getAllVendors } from "@/lib/vendors";
+import { getVisibleVendors } from "@/lib/vendors";
 import { ASCS_DIMENSIONS } from "@/lib/site";
 
-const allVendors = getAllVendors();
+const allVendors = getVisibleVendors();
 const sortedVendors = [...allVendors].sort((a, b) => a.name.localeCompare(b.name));
 
 export default function CustomComparePage() {

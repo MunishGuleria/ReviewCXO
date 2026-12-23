@@ -299,7 +299,7 @@ export default function NewQuestionPage() {
               type="text"
               value={form.relatedVendors}
               onChange={(e) => setForm((p) => ({ ...p, relatedVendors: e.target.value }))}
-              placeholder="salezx, salesforce, microsoft-dynamics-365"
+              placeholder="salesforce, microsoft-dynamics-365, sap-joule"
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
             />
           </Field>
