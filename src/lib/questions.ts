@@ -69,7 +69,9 @@ SAP Joule: For enterprises running SAP, Joule provides AI assistance grounded in
 4. Consider deterministic AI (Einstein) before autonomous agents
 
 ### Evidence
-Our ASCS framework evaluates platforms on AI Reasoning Quality (Dimension 4, 12% weight) and Explainability (Dimension 9, 5% weight). Agentforce scores 7.2 out of 10 on Explainability, below the threshold for autonomous customer-facing deployment.`,
+Our ASCS framework evaluates platforms on AI Reasoning Quality (Dimension 4, 12% weight) and Explainability & Transparency (Dimension 9, 5% weight). Salesforce scores 8.8 out of 10 on AI Reasoning Quality and 8.2 on Explainability; Salesforce Einstein AI scores 8.6 and 8.0. These are platform-level scores: they do not separate deterministic Einstein features from autonomous Agentforce agents, so validate agent explainability in a controlled pilot before customer-facing deployment.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited an Agentforce Explainability score of 7.2 out of 10, which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Agentforce credit costs typically overrun 30 to 50 percent in first 6 months",
       "Agent hallucinations increase support complexity rather than reducing it",
@@ -127,7 +129,9 @@ Phase 3 (Weeks 15 to 24): Finance Copilot with full compliance review.
 If your manufacturing operations are SAP-centric, SAP Joule provides AI assistance grounded directly in ERP data, order status, inventory, pricing. No separate Copilot deployment needed. Joule is natively embedded in S/4HANA. For SAP-first manufacturing companies, this eliminates the integration complexity of layering Microsoft Copilot on top of SAP.
 
 ### Evidence
-Our ASCS framework evaluates ERP Integration (Dimension 1, 10% weight). Dynamics 365 Copilot scores 8.5 out of 10 when deployed within the Microsoft ecosystem, but drops to 6.2 out of 10 when integrating with non-Microsoft ERP systems.`,
+Our ASCS framework evaluates ERP Connectivity (Dimension 1, 10% weight). Microsoft Dynamics 365 scores 9.4 out of 10 and Microsoft Copilot for Sales 9.1, reflecting native coupling with Dynamics 365 Finance and Supply Chain. Connecting to SAP or other non-Microsoft ERP systems relies on connectors and integration work, which is where manufacturing rollout timelines typically stretch.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited ERP scores of 8.5 out of 10 (Microsoft ecosystem) and 6.2 out of 10 (non-Microsoft ERP), which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Microsoft 8 weeks assumes ideal conditions that rarely exist in manufacturing",
       "Realistic cross-module rollout is 4 to 6 months, not 8 weeks",
@@ -137,7 +141,7 @@ Our ASCS framework evaluates ERP Integration (Dimension 1, 10% weight). Dynamics
     ],
     sources: [
       { title: "Dynamics 365 2026 Release Wave 1", url: "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/03/18/2026-release-wave-1-plans" },
-      { title: "ASCS Framework: ERP Integration", url: "/about/methodology" }
+      { title: "ASCS Framework: ERP Connectivity", url: "/about/methodology" }
     ],
     relatedVendors: ["microsoft-dynamics-365", "microsoft-copilot", "sap-joule"],
     relatedArticles: ["/benchmarks/crm-erp-at-risk-accounts-v1"]
@@ -177,13 +181,15 @@ Avoid: Autonomous lead routing or territory assignment via Agentforce until hall
 Microsoft Copilot for Sales takes a middle ground: AI assistance within Outlook and Teams that is more capable than basic automation but less risky than fully autonomous agents. If your team lives in Microsoft 365, Copilot provides AI grounded in email and meeting data without the Agentforce complexity.
 
 ### Evidence
-Our ASCS framework scores Einstein at 8.8 out of 10 on Explainability (Dimension 9), among the highest in the industry. Agentforce scores 7.2 out of 10. For production deployments where explainability matters, Einstein is the clear winner.`,
+Our ASCS framework scores Salesforce Einstein AI at 8.0 out of 10 on Explainability & Transparency (Dimension 9) and the Salesforce platform at 8.2. These scores are measured at platform level and do not separate Einstein's deterministic models from Agentforce's autonomous agents. The case for deploying Einstein first rests on its deterministic, auditable behavior in production, not on a score gap.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited Explainability scores of 8.8 out of 10 for Einstein and 7.2 out of 10 for Agentforce, which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Einstein is deterministic and explainable, production-ready for lead scoring",
       "Agentforce autonomous agents carry hallucination risk not yet acceptable for production",
       "Deploy Einstein now, evaluate Agentforce in 6 to 12 months for low-risk use cases",
       "Microsoft Copilot offers a middle ground for Microsoft-centric teams",
-      "Einstein Explainability score (8.8/10) exceeds Agentforce (7.2/10)"
+      "ASCS Explainability scores (Einstein AI 8.0/10, Salesforce 8.2/10) are platform-level and do not separate Einstein from Agentforce"
     ],
     sources: [
       { title: "ASCS Framework: Explainability Dimension", url: "/about/methodology" },
@@ -236,7 +242,9 @@ SAP Joule Limited Deployment: Even on ECC, Joule SAP for Me portal provides AI-p
 4. Year 2 to 3: Execute migration with Joule as a key benefit
 
 ### Evidence
-Our ASCS framework evaluates ERP Integration (Dimension 1, 10% weight) and Deployment Flexibility (Dimension 10, 5% weight). Joule scores 9.5 out of 10 on ERP Integration but 4.2 out of 10 on Deployment Flexibility, reflecting its cloud-only limitation.`,
+Our ASCS framework evaluates ERP Connectivity (Dimension 1, 10% weight) and Deployment Flexibility (Dimension 10, 5% weight). SAP Joule scores 9.8 out of 10 on ERP Connectivity and 8.6 on Deployment Flexibility. The constraint is not where Joule can run but what it needs underneath: full capabilities depend on S/4HANA Cloud and a clean core, as outlined above.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited scores of 9.5 out of 10 on ERP Integration and 4.2 out of 10 on Deployment Flexibility, and described Joule as cloud-only, which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Joule full capabilities require S/4HANA Cloud and clean core architecture",
       "On legacy ECC, Joule capabilities are limited to basic natural language queries",
@@ -293,7 +301,9 @@ SAP Joule: For manufacturing and distribution sales teams, Joule provides AI gro
 4. Consider SAP Joule if ERP data access is a sales bottleneck
 
 ### Evidence
-Our ASCS framework scores Copilot at 8.5 out of 10 on Ease of Use (Dimension 10) and Einstein at 8.8 out of 10 on CRM Data Grounding (Dimension 2). Neither scores above 7.5 out of 10 on Cross-System Reasoning (Dimension 3, 12% weight), the dimension that most directly impacts sales outcomes.`,
+Our ASCS framework scores Salesforce Einstein AI at 9.8 out of 10 on CRM Data Grounding (Dimension 2) and Microsoft Copilot for Sales at 8.6. On Cross-System Reasoning (Dimension 3, 12% weight), Copilot scores 8.8 and Einstein 8.0. Both reason well inside their own ecosystems; neither combines CRM, productivity, and ERP data across vendor boundaries without integration work.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited an Ease of Use score for Dimension 10 (which measures Deployment Flexibility), an Einstein CRM Data Grounding score of 8.8, and Cross-System Reasoning scores below 7.5, which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Microsoft Copilot is a productivity tool, not a sales intelligence platform",
       "Salesforce Einstein requires customization to unlock value beyond lead scoring",
@@ -352,7 +362,9 @@ SAP Customer Data Cloud: If you are SAP-centric, Joule integrates with SAP data 
 4. Evaluate Microsoft Customer Insights as an alternative
 
 ### Evidence
-Our ASCS framework evaluates Data Accessibility (Dimension 7, 8% weight). Salesforce Data Cloud scores 7.8 out of 10 on data access but 5.2 out of 10 on cost predictability, below the threshold for enterprise procurement.`,
+Our ASCS framework evaluates Data Accessibility & Openness (Dimension 7, 8% weight). Salesforce scores 7.5 out of 10 and Salesforce Einstein AI 7.2. ASCS does not score pricing, so Data Cloud's cost unpredictability is assessed through the consumption analysis above rather than a dimension score.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited a Data Cloud data-access score of 7.8 out of 10 and a cost-predictability score of 5.2 out of 10 (ASCS has no pricing dimension), which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Data Cloud consumption pricing typically runs 40 to 80 percent over initial quotes",
       "Each component (ingestion, identity, segmentation) is independently metered",
@@ -414,7 +426,9 @@ Most enterprises just completed S/4HANA migrations and do not have these prerequ
 Dynamics 365 Copilot is production-ready today. If you need AI in ERP now, Dynamics provides Copilot across Sales, Service, Finance, and Supply Chain. The trade-off: migrating from SAP to Dynamics is a separate transformation project.
 
 ### Evidence
-Our ASCS framework scores SAP Joule at 9.5 out of 10 on ERP Integration but 4.2 out of 10 on Deployment Flexibility. The technology is excellent, but the prerequisites limit adoption to enterprises with mature cloud architectures.`,
+Our ASCS framework scores SAP Joule at 9.8 out of 10 on ERP Connectivity (Dimension 1) and 8.6 on Deployment Flexibility (Dimension 10). The technology is excellent; it is the prerequisites (clean core and governed, harmonized data), not deployment options, that limit adoption to enterprises with mature cloud architectures.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited scores of 9.5 out of 10 on ERP Integration and 4.2 out of 10 on Deployment Flexibility, which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Joule Work is production-ready only for enterprises with clean core and governed data",
       "Joule in SAP for Me and Joule Skills are available now, start there",
@@ -478,7 +492,9 @@ Open-Source Models: For maximum control, deploy open-source models (Llama, Mistr
 4. Evaluate multi-model platforms for future AI investments
 
 ### Evidence
-Our ASCS framework evaluates Deployment Flexibility (Dimension 10, 5% weight). Salesforce scores 6.8 out of 10, penalized for model lock-in risk. SAP Joule scores 8.2 out of 10 for multi-model flexibility.`,
+Our ASCS framework evaluates Deployment Flexibility (Dimension 10, 5% weight). Salesforce scores 7.8 out of 10, Microsoft Copilot for Sales 8.0, and SAP Joule 8.6. This dimension covers hosting and deployment options; dependence on a single model partner is a contractual risk to assess separately, as outlined above.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited Deployment Flexibility scores of 6.8 out of 10 for Salesforce and 8.2 out of 10 for SAP Joule, which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Claudeforce introduces model lock-in risk, Salesforce can change model partners",
       "Customer data flows through Anthropic infrastructure, requires compliance review",
@@ -533,7 +549,9 @@ Option 4: Evaluate Alternatives.
 4. Track adoption metrics monthly, if adoption is below 50% in 6 months, reassess
 
 ### Evidence
-Our ASCS framework evaluates Economics (Dimension 11, 5% weight). Microsoft Copilot scores 7.8 out of 10 on value-for-money when deployed at scale (5,000+ users). Below 1,000 users, the score drops to 6.2 out of 10.`,
+ASCS evaluates capability, not price: there is no economics dimension (Dimension 11 measures Integrations Ecosystem, where Microsoft Copilot for Sales scores 9.0 out of 10). Copilot's value therefore depends on the adoption and seat-utilization factors above rather than on a capability score; Copilot for Sales scores 8.7 overall on ASCS.
+
+*Correction (December 23, 2026): An earlier version of this analysis cited an "Economics" score for Dimension 11 (7.8 out of 10 at scale, 6.2 below 1,000 users); ASCS has no economics dimension, which did not match our published ASCS platform profiles. The figures have been updated.*`,
     findings: [
       "Microsoft M365 price increase is effectively a forced Copilot adoption tax",
       "Volume discounts are available for 3-year committed agreements",
@@ -542,7 +560,7 @@ Our ASCS framework evaluates Economics (Dimension 11, 5% weight). Microsoft Copi
       "SAP Joule is included with S/4HANA, no separate AI licensing"
     ],
     sources: [
-      { title: "ASCS Framework: Economics Dimension", url: "/about/methodology" },
+      { title: "ASCS Methodology", url: "/about/methodology" },
       { title: "Microsoft Copilot Pricing Analysis", url: "https://www.computerworld.com/uk/office-365" }
     ],
     relatedVendors: ["microsoft-copilot", "salesforce-einstein", "sap-joule"],
