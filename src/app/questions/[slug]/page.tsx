@@ -112,7 +112,9 @@ export default async function QuestionPage({ params }: Props) {
 
   const plainAnswerText = question.answer
     .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*(?:[-*]|\d+\.)\s+/gm, "")
     .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -132,7 +134,7 @@ export default async function QuestionPage({ params }: Props) {
       },
       acceptedAnswer: {
         "@type": "Answer",
-        text: plainAnswerText.slice(0, 1000),
+        text: plainAnswerText,
         dateCreated: isoPublishedAt,
         url: `${SITE.url}/questions/${question.slug}`,
         upvoteCount: 0,
