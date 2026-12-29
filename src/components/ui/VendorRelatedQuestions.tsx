@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { AnalysisIcon, IconTile } from "@/components/ui/SectionIcons";
 import type { Question } from "@/lib/questions";
 
 type SortOption = "newest" | "trending" | "oldest" | "title";
@@ -57,7 +58,10 @@ export function VendorRelatedQuestions({ questions }: VendorRelatedQuestionsProp
               <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
                 Research Archive ({filteredAndSorted.length})
               </span>
-              <h2 className="text-xl font-black text-foreground mt-1">
+              <h2 className="text-xl font-black text-foreground mt-1 flex items-center gap-2">
+                <IconTile>
+                  <AnalysisIcon />
+                </IconTile>
                 Related Analysis &amp; FAQs
               </h2>
             </div>

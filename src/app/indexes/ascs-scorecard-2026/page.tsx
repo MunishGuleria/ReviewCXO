@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { ASCS_DIMENSIONS } from "@/lib/site";
 import { getVisibleVendors } from "@/lib/vendors";
 import Link from "next/link";
+import { AnalysisIcon } from "@/components/ui/SectionIcons";
 
 export const metadata: Metadata = {
   title: "ASCS Scorecard 2026",
@@ -101,7 +102,10 @@ export default function ASCSScorecardPage() {
 
         {/* Key Insights Grid */}
         <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-sm">
-          <span className="text-xs font-bold uppercase tracking-wider text-primary">Analysis</span>
+          <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+            <AnalysisIcon className="h-3.5 w-3.5" />
+            Analysis
+          </span>
           <h3 className="mt-1 text-xl font-black text-foreground">Strategic Architectural Takeaways</h3>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">

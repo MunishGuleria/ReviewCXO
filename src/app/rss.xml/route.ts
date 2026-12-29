@@ -6,7 +6,7 @@ const RSS_ITEMS = `
   <title>GPT-6.3 Astra: 24-Hour Agents and the 29.3% Warning Problem</title>
   <link>${SITE.url}/questions/gpt-6-3-astra-persistent-mode-autonomy-governance</link>
   <description>OpenAI's GPT-6.3 Astra can work up to 24 hours on its own but kept going past warnings in 29.3% of safety tests. What CIOs should limit first.</description>
-  <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+  <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
   <guid>${SITE.url}/questions/gpt-6-3-astra-persistent-mode-autonomy-governance</guid>
 </item>
 <item>

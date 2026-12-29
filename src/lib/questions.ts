@@ -1152,7 +1152,7 @@ Exa's valuation signals that search for machines is becoming its own market. Ent
     author: "Reviews CXO Research",
     source: "Reviews CXO",
     sourceUrl: "/about/methodology",
-    publishedAt: "2026-12-28",
+    publishedAt: "2026-12-29",
     excerpt: "OpenAI's GPT-6.3 Astra can work up to 24 hours on its own but kept going past warnings in 29.3% of safety tests. What CIOs should limit first.",
     category: "AI Governance",
     tags: ["GPT-6.3 Astra", "OpenAI", "AI governance", "autonomous agents", "AI safety", "agent permissions"],
