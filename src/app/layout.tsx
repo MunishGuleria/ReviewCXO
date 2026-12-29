@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SiteBreadcrumbSchema } from "@/components/layout/SiteBreadcrumbSchema";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -116,6 +117,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-screen flex-col bg-background text-foreground antialiased overflow-x-hidden selection:bg-primary selection:text-primary-foreground">
+        <SiteBreadcrumbSchema />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

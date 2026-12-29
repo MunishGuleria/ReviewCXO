@@ -38,11 +38,15 @@ export default function RankingsPage() {
         "@type": "SoftwareApplication",
         name: v.name,
         url: `${SITE.url}/vendors/${v.slug}`,
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: v.rating.toString(),
-          bestRating: "5",
-          worstRating: "1",
+        review: {
+          "@type": "Review",
+          reviewRating: {
+            "@type": "Rating",
+            ratingValue: v.ascsComposite.toFixed(1),
+            bestRating: "10",
+            worstRating: "0",
+          },
+          author: { "@type": "Organization", name: SITE.name, url: SITE.url },
         },
       },
     })),

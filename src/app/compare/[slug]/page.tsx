@@ -7,6 +7,7 @@ import { StarRating } from "@/components/ui/StarRating";
 import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import { CitationBlock } from "@/components/ui/CitationBlock";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -77,7 +78,15 @@ export default async function ComparisonDetailPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={comparisonSchema} />
+      <JsonLd
+        data={[
+          comparisonSchema,
+          breadcrumbSchema([
+            { name: "Comparisons", path: "/compare" },
+            { name: `${vA.name} vs ${vB.name}`, path: `/compare/${slug}` },
+          ]),
+        ]}
+      />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* BREADCRUMB */}
         <nav className="mb-6 flex items-center gap-2 text-xs font-medium text-muted">

@@ -5,6 +5,7 @@ import { getReviewsByVendor, getCxOById, CASE_STUDIES, ProjectReview, CxOProfile
 import { getQuestionsByVendor } from "@/lib/questions";
 import { getApprovedSubmittedReviewsForVendor } from "@/lib/db-queries";
 import { ASCS_DIMENSIONS, SITE } from "@/lib/site";
+import { PUBLISHER, ORGANIZATION_ID, breadcrumbSchema } from "@/lib/structured-data";
 
 import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import { CXOAttribution } from "@/components/ui/CXOAttribution";
@@ -62,25 +63,36 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
     description: vendor.tagline,
     applicationCategory: "BusinessApplication",
     operatingSystem: vendor.deployment.join(", "),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: vendor.rating.toString(),
-      reviewCount: Math.max(vendor.reviewCount, 1).toString(),
-      bestRating: "5",
-      worstRating: "1",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: SITE.name,
-      url: SITE.url,
+    url: `${SITE.url}/vendors/${vendor.slug}`,
+    sameAs: vendor.website,
+    // Editorial review only. Customer ratings shown on the page are averaged from
+    // third-party review sites, which Google's review-snippet policy does not allow
+    // in markup ("Don't aggregate reviews or ratings from other websites").
+    review: {
+      "@type": "Review",
+      name: `Reviews CXO ASCS assessment of ${vendor.name}`,
+      reviewBody: `${vendor.name} scores ${vendor.ascsComposite.toFixed(1)}/10 on the 12-dimension ASCS enterprise framework. Best fit: ${vendor.workloadFit.idealDeployment} Key trade-off: ${vendor.workloadFit.keyTradeOff}`,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: vendor.ascsComposite.toFixed(1),
+        bestRating: "10",
+        worstRating: "0",
+      },
+      author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE.name, url: SITE.url },
+      publisher: PUBLISHER,
     },
   };
+
+  const breadcrumbs = breadcrumbSchema([
+    { name: "Platforms", path: "/vendors" },
+    { name: vendor.name, path: `/vendors/${vendor.slug}` },
+  ]);
 
   const scoreLabel = vendor.ascsComposite >= 8 ? "Strong enterprise fit" : vendor.ascsComposite >= 6 ? "Moderate enterprise fit" : "Limited enterprise fit";
 
   return (
     <>
-      <JsonLd data={softwareSchema} />
+      <JsonLd data={[softwareSchema, breadcrumbs]} />
 
       {/* HEADER — Reviews CXO Assessment Dominant */}
       <div className="py-10 sm:py-14">

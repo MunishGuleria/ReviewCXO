@@ -113,6 +113,29 @@ export default function EditorialPolicyPage() {
             </ul>
           </div>
         </div>
+
+        {/* Image & chart use — referenced by ImageObject license / acquireLicensePage markup */}
+        <div id="image-use" className="scroll-mt-24 rounded-2xl border border-border bg-surface p-7 shadow-sm">
+          <h3 className="section-heading text-lg font-bold text-foreground">Image & Chart Use</h3>
+          <ul className="mt-4 space-y-3 text-sm text-muted">
+            <li className="flex items-start gap-2.5">
+              <span className="text-primary font-bold">▪</span>
+              <span>Charts and graphics published with Reviews CXO analysis are created by Reviews CXO from the public sources named in each caption. The underlying figures belong to those sources.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="text-primary font-bold">▪</span>
+              <span>The chart designs are © Reviews CXO. All rights reserved.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="text-primary font-bold">▪</span>
+              <span>
+                To request permission to reuse a chart, email{" "}
+                <a href="mailto:research@reviewscxo.com" className="font-semibold text-primary hover:underline">research@reviewscxo.com</a>{" "}
+                with the image, where it will appear, and how it will be credited.
+              </span>
+            </li>
+          </ul>
+        </div>
       </div>
     </>
   );

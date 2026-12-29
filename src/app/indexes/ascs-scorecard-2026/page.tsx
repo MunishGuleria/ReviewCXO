@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ASCS_DIMENSIONS } from "@/lib/site";
+import { ASCS_DIMENSIONS, SITE } from "@/lib/site";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { PUBLISHER } from "@/lib/structured-data";
 import { getVisibleVendors } from "@/lib/vendors";
 import Link from "next/link";
 import { AnalysisIcon } from "@/components/ui/SectionIcons";
@@ -30,8 +32,34 @@ export default function ASCSScorecardPage() {
       scores: ASCS_DIMENSIONS.map((d) => v.ascsScores[d.number] ?? 0),
     }));
 
+  const datasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "ASCS Scorecard 2026: Enterprise AI Sales Platform Scores",
+    description: `Reviews CXO's ASCS (AI Sales Capability Score) scores for ${vendorScores.length} enterprise AI sales and CRM/ERP platforms: ${vendorScores.map((v) => v.name).join(", ")}. Each platform is scored from 0 to 10 on 12 weighted dimensions, including ERP connectivity, governance and security, and a weighted composite score. Scores are based on documented evidence under the published ASCS methodology.`,
+    url: `${SITE.url}/indexes/ascs-scorecard-2026`,
+    keywords: ["ASCS", "enterprise AI", "AI sales platforms", "CRM", "ERP", "vendor evaluation", "scorecard"],
+    temporalCoverage: "2026",
+    isAccessibleForFree: true,
+    inLanguage: "en-US",
+    measurementTechnique: `${SITE.url}/about/methodology`,
+    variableMeasured: [
+      { "@type": "PropertyValue", name: "ASCS composite score", minValue: 0, maxValue: 10 },
+      ...ASCS_DIMENSIONS.map((d) => ({
+        "@type": "PropertyValue",
+        name: `D${d.number} ${d.name} (weight ${d.weight})`,
+        description: d.description,
+        minValue: 0,
+        maxValue: 10,
+      })),
+    ],
+    creator: PUBLISHER,
+    publisher: PUBLISHER,
+  };
+
   return (
     <>
+      <JsonLd data={datasetSchema} />
       <PageHeader
         title="ASCS Scorecard 2026"
         badge="Index"

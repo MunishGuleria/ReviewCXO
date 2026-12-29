@@ -7,6 +7,7 @@ import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { AnalysisIcon, FindingsIcon, IconTile } from "@/components/ui/SectionIcons";
 import { SITE } from "@/lib/site";
+import { PUBLISHER, ORGANIZATION_ID, breadcrumbSchema, ownImageSchema, latestCorrectionDate } from "@/lib/structured-data";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -147,9 +148,35 @@ export default async function QuestionPage({ params }: Props) {
     },
   };
 
+  const pageUrl = `${SITE.url}/questions/${question.slug}`;
+  const isoModifiedAt = latestCorrectionDate(question.answer) ?? question.publishedAt;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
+    headline: question.seoTitle ?? toShortTitle(question.title, 110),
+    description: question.excerpt,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    datePublished: isoPublishedAt,
+    dateModified: isoModifiedAt.includes("T") ? isoModifiedAt : `${isoModifiedAt}T00:00:00Z`,
+    articleSection: question.category,
+    keywords: question.tags.join(", "),
+    inLanguage: "en-US",
+    image: question.image
+      ? ownImageSchema(question.image, Number(question.publishedAt.slice(0, 4)))
+      : `${SITE.url}${SITE.ogImage}`,
+    author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: question.author, url: SITE.url },
+    publisher: PUBLISHER,
+  };
+  const breadcrumbs = breadcrumbSchema([
+    { name: "Questions", path: "/questions" },
+    { name: question.seoTitle ?? toShortTitle(question.title, 70), path: `/questions/${question.slug}` },
+  ]);
+
   return (
     <>
-      <JsonLd data={qaSchema} />
+      <JsonLd data={[qaSchema, articleSchema, breadcrumbs]} />
       <ResearchLayout
         badge="Community Question"
         title={question.title}
