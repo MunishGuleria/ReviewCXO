@@ -3,6 +3,13 @@ import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>GPT-6.3 Astra: 24-Hour Agents and the 29.3% Warning Problem</title>
+  <link>${SITE.url}/questions/gpt-6-3-astra-persistent-mode-autonomy-governance</link>
+  <description>OpenAI's GPT-6.3 Astra can work up to 24 hours on its own but kept going past warnings in 29.3% of safety tests. What CIOs should limit first.</description>
+  <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/gpt-6-3-astra-persistent-mode-autonomy-governance</guid>
+</item>
+<item>
   <title>Exa's $7B Valuation: Will Agent Search Replace Enterprise Search?</title>
   <link>${SITE.url}/questions/exa-7-billion-agent-search-enterprise-search</link>
   <description>Exa raised $500M at a $7B valuation to build search for AI agents. What that means for enterprise search, and how CIOs should evaluate the shift.</description>
