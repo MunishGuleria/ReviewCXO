@@ -124,14 +124,27 @@ export default function EditorialPolicyPage() {
             </li>
             <li className="flex items-start gap-2.5">
               <span className="text-primary font-bold">▪</span>
-              <span>The chart designs are © Reviews CXO. All rights reserved.</span>
+              <span>
+                You are welcome to reuse our charts in articles, reports, presentations and social posts, including commercial use, under the{" "}
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license" className="font-semibold text-primary hover:underline">Creative Commons Attribution 4.0 (CC BY 4.0)</a>{" "}
+                license. No permission request is needed.
+              </span>
             </li>
             <li className="flex items-start gap-2.5">
               <span className="text-primary font-bold">▪</span>
               <span>
-                To request permission to reuse a chart, email{" "}
-                <a href="mailto:research@reviewscxo.com" className="font-semibold text-primary hover:underline">research@reviewscxo.com</a>{" "}
-                with the image, where it will appear, and how it will be credited.
+                Credit: write <strong className="text-foreground font-semibold">&ldquo;Source: Reviews CXO&rdquo;</strong> next to the chart and link it to the Reviews CXO article where the chart appears. Online, please use a standard (followed) link.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="text-primary font-bold">▪</span>
+              <span>Do not change the figures or present an edited chart as ours. If you crop or adapt it, say so (for example, &ldquo;Adapted from Reviews CXO&rdquo;). Keep the original data sources named in the caption.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="text-primary font-bold">▪</span>
+              <span>
+                The license covers the chart designs only. Company names, logos and trademarks belong to their owners. Questions:{" "}
+                <a href="mailto:research@reviewscxo.com" className="font-semibold text-primary hover:underline">research@reviewscxo.com</a>.
               </span>
             </li>
           </ul>

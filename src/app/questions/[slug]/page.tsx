@@ -195,11 +195,15 @@ export default async function QuestionPage({ params }: Props) {
               className="w-full h-auto object-cover"
               loading="eager"
             />
-            {question.image.caption && (
-              <figcaption className="border-t border-border/60 px-4 py-2.5 text-[11px] text-muted">
-                {question.image.caption}
-              </figcaption>
-            )}
+            <figcaption className="border-t border-border/60 px-4 py-2.5 text-[11px] text-muted">
+              {question.image.caption && <span className="block">{question.image.caption}</span>}
+              <span className="mt-1 block">
+                Chart: Reviews CXO, free to reuse under CC BY 4.0 with credit and a link to this page.{" "}
+                <Link href="/about/editorial-policy#image-use" className="font-semibold text-primary hover:underline">
+                  How to credit
+                </Link>
+              </span>
+            </figcaption>
           </figure>
         )}
 

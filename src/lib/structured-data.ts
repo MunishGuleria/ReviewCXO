@@ -41,8 +41,10 @@ export function breadcrumbSchema(trail: Crumb[]) {
   };
 }
 
-/** Terms page that license / acquireLicensePage point to (Google Images "Licensable" badge). */
-export const IMAGE_LICENSE_URL = `${SITE.url}/about/editorial-policy#image-use`;
+/** Charts are CC BY 4.0: free reuse with credit and a link back (earns attribution links). */
+export const IMAGE_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
+/** Our page explaining how to credit (Google Images "Licensable" badge -> "Get this image"). */
+export const IMAGE_USE_PAGE_URL = `${SITE.url}/about/editorial-policy#image-use`;
 
 /** ImageObject for a chart or graphic created by Reviews CXO. */
 export function ownImageSchema(image: { src: string; alt: string; caption?: string }, year: number) {
@@ -54,9 +56,9 @@ export function ownImageSchema(image: { src: string; alt: string; caption?: stri
     ...(image.caption ? { caption: image.caption } : {}),
     creator: { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE.name },
     creditText: SITE.name,
-    copyrightNotice: `© ${year} ${SITE.name}`,
+    copyrightNotice: `© ${year} ${SITE.name}. Licensed under CC BY 4.0.`,
     license: IMAGE_LICENSE_URL,
-    acquireLicensePage: IMAGE_LICENSE_URL,
+    acquireLicensePage: IMAGE_USE_PAGE_URL,
   };
 }
 
