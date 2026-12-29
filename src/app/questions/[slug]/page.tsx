@@ -5,6 +5,7 @@ import { getQuestionBySlug, getPublishedQuestions } from "@/lib/questions";
 import { getVisibleVendors } from "@/lib/vendors";
 import { DisclosureBanner } from "@/components/ui/DisclosureBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { EmbedChartCode } from "@/components/ui/EmbedChartCode";
 import { AnalysisIcon, FindingsIcon, IconTile } from "@/components/ui/SectionIcons";
 import { SITE } from "@/lib/site";
 import { PUBLISHER, ORGANIZATION_ID, breadcrumbSchema, ownImageSchema, latestCorrectionDate } from "@/lib/structured-data";
@@ -204,6 +205,11 @@ export default async function QuestionPage({ params }: Props) {
                 </Link>
               </span>
             </figcaption>
+            <EmbedChartCode
+              pageUrl={`${SITE.url}/questions/${question.slug}`}
+              imageUrl={`${SITE.url}${question.image.src}`}
+              alt={question.image.alt}
+            />
           </figure>
         )}
 
