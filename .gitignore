@@ -72,6 +72,7 @@ dev-err.log
 # markdown / docs (keep only README.md)
 *.md
 !README.md
+!docs/*.md
 
 # plan & summary files
 CODEBASE_ARCHITECTURE.md
@@ -142,3 +143,4 @@ skills-lock.json
 
 # chart previews
 /scripts/charts/*-preview.png
+__pycache__/
