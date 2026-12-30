@@ -3,6 +3,13 @@ import { SITE } from "@/lib/site";
 
 const RSS_ITEMS = `
 <item>
+  <title>Grok On by Default in Microsoft 365 Copilot: Jan 21 Checklist</title>
+  <link>${SITE.url}/questions/microsoft-365-copilot-grok-default-january-21-2027</link>
+  <description>Microsoft sets Grok (SpaceXSI) to All users in unconfigured Copilot tenants on Jan 21, 2027. What it means for data residency, compliance and Copilot Credits.</description>
+  <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+  <guid>${SITE.url}/questions/microsoft-365-copilot-grok-default-january-21-2027</guid>
+</item>
+<item>
   <title>GPT-6.3 Astra: 24-Hour Agents and the 29.3% Warning Problem</title>
   <link>${SITE.url}/questions/gpt-6-3-astra-persistent-mode-autonomy-governance</link>
   <description>OpenAI's GPT-6.3 Astra can work up to 24 hours on its own but kept going past warnings in 29.3% of safety tests. What CIOs should limit first.</description>

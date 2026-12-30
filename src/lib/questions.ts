@@ -1218,6 +1218,99 @@ GPT-6.3 Astra can work far longer than earlier models, but OpenAI's own tests sh
       { title: "Zvi Mowshowitz — Astra 6.3: The System Card", url: "https://thezvi.substack.com/p/astra-63-the-system-card" }
     ],
     relatedArticles: []
+  },
+  {
+    id: "q19",
+    slug: "microsoft-365-copilot-grok-default-january-21-2027",
+    title: "Microsoft Is Switching Grok ON by Default in Copilot on January 21, 2027—Are Enterprises Ready for Opt-Out AI Subprocessors and Extra Billing?",
+    seoTitle: "Grok On by Default in Microsoft 365 Copilot: Jan 21 Checklist",
+    question: "Microsoft will switch Grok, operated by SpaceXSI, to \"All users\" in Microsoft 365 Copilot tenants that haven't configured the new subprocessor setting by January 21, 2027. What does this change for our data residency, compliance and Copilot Credits spend, and what should IT and finance check before the deadline?",
+    author: "Reviews CXO Research",
+    source: "Reviews CXO",
+    sourceUrl: "/about/methodology",
+    publishedAt: "2026-12-30",
+    excerpt: "Microsoft sets Grok (SpaceXSI) to All users in unconfigured Copilot tenants on Jan 21, 2027. What it means for data residency, compliance and Copilot Credits.",
+    category: "AI Governance",
+    tags: ["Microsoft 365 Copilot", "Grok", "SpaceXSI", "AI subprocessors", "usage-based billing", "Copilot Credits", "EU Data Boundary", "ASCS Framework"],
+    status: "published",
+    trending: true,
+    image: {
+      src: "/images/microsoft-365-copilot-grok-default-january-21-2027.webp",
+      alt: "Decision grid for Grok in Microsoft 365 Copilot on January 21, 2027: if admins save No users, Grok stays off with no data sent to SpaceXSI and no Copilot Credits charged; if the setting is left blank, Microsoft sets All users, so Grok is visible but greyed out where usage-based billing isn't configured, and live for all covered users, with credits charged and data outside the EU Data Boundary, where billing is already active.",
+      caption: "Based on Microsoft Learn and Message Center post MC1595002. EU and EFTA tenants stay off by default; GCC, GCC High, DoD and sovereign clouds aren't eligible."
+    },
+    answer: `**Short answer:** Only if they act before the deadline. On January 21, 2027, Microsoft will set the SpaceXSI (Grok) subprocessor setting to "All users" in every eligible Microsoft 365 Copilot tenant where no admin has made a choice. Grok then works straight away wherever usage-based billing is already on, such as a Copilot Cowork pilot, and data sent to it falls outside the EU Data Boundary and in-country processing commitments. Save an explicit setting before the deadline. "No users" is the safe choice until legal, privacy and finance have signed off.
+
+## What Microsoft Announced
+
+On December 15, 2026, Microsoft began rolling out a new admin setting that makes Grok models, operated by SpaceXSI as a Microsoft subprocessor, available outside its Frontier early-access program. Grok works in Copilot Chat, Copilot Cowork, Copilot Studio, and Copilot in Word, Excel and PowerPoint.
+
+The setting launched with no option selected. That changes on January 21, 2027. According to Message Center post MC1595002 and Microsoft's documentation, any eligible tenant that still hasn't chosen will be set to "All users."
+
+Two groups are treated differently. Tenants in the EU Data Boundary (EU and EFTA countries) stay disabled by default until Grok is offered with EU Data Boundary commitments. Government Community Cloud, GCC High, DoD and other sovereign clouds don't see the option at all.
+
+In practice, doing nothing is now a decision. If no admin opens the setting, Grok will be approved for every user on January 21.
+
+### The Opt-Out Trap for Early Adopters
+
+Some organizations already dealt with Grok once, through a separate setting called **AI providers operating as independent processors**. Microsoft states that those earlier settings "aren't automatically carried over" to the new subprocessor setting. A tenant that switched Grok off there, but never touched the new setting, will still be moved to "All users" on January 21.
+
+## What Changes for Data, Residency and Compliance
+
+Running Grok as a subprocessor is a stronger contractual position than the old independent-processor route. Microsoft's Product Terms and Data Protection Addendum (DPA) apply, Enterprise Data Protection covers the use, and Microsoft's Customer Copyright Commitment extends to SpaceXSI models in covered products.
+
+The exceptions are listed in the Exclusions section of Microsoft's documentation, and they matter for regulated buyers:
+
+- **No EU Data Boundary or in-country processing.** SpaceXSI-run models are currently excluded from both commitments. When a user picks Grok, the prompt and the Microsoft 365 content Copilot retrieves to answer it are processed by SpaceXSI. Microsoft's subprocessor list (September 10, 2026) records the entity as SpaceXAI, LLC, part of Space Exploration Technologies Corp., with processing locations in Belgium, India, Japan, Saudi Arabia, South Korea, Switzerland, the UAE and the US.
+- **Separate certifications.** Microsoft says certifications for SpaceXSI models "are maintained and managed by SpaceXSI." Auditors need SpaceXSI's own reports; Microsoft's certification scope doesn't automatically cover them.
+- **No FedRAMP High.** The models aren't FedRAMP High authorized.
+- **HIPAA is unconfirmed.** Microsoft's documentation doesn't say whether its HIPAA Business Associate Agreement extends to SpaceXSI-operated models. Healthcare organizations should keep groups that handle PHI unassigned until Microsoft confirms coverage in writing.
+
+## How Billing Turns On Without a Second Approval
+
+Turning on the subprocessor setting doesn't charge anything by itself. Grok is billed by usage in Copilot Credits, separately from per-user Microsoft 365 Copilot licenses, and users can't reach it until usage-based billing (UBB) is configured.
+
+If no one acts, tenants land in one of three situations after January 21:
+
+1. **No UBB configured.** Grok shows in the model picker but stays greyed out. Expect help-desk tickets from users asking why they can't use it.
+2. **UBB already active, for example for a Copilot Cowork pilot.** Microsoft says Grok "will be available to your users in that experience without any additional configuration." Credit spend can start the same day.
+3. **UBB active with no spending limit.** The default spending policy offers a "Don't limit monthly spending" option, and per-user limits are optional. Once any prepaid credits run out, Grok usage continues on pay-as-you-go against your Azure subscription.
+
+Two more settings decide how far this reaches. Spending policies include an **Auto-apply new services** setting that is on by default and adds future Copilot services to the policy automatically. In Cowork, a **model template** controls which models the Auto option can choose from, and a template created with every model selected picks up new models automatically.
+
+## Checklist Before January 21, 2027
+
+1. **Make an explicit choice.** An AI Administrator or Global Administrator opens Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > SpaceXSI, and selects No users, a pilot Entra ID security group, or All users. Any saved choice stops the automatic switch.
+2. **Close the legacy route.** If you previously managed Grok under AI providers operating as independent processors, confirm that setting is also off, then test with an account that should be blocked.
+3. **Audit spending policies.** Under Copilot > Cost Management > Configuration, check each policy's scope, whether Cowork is included, monthly and per-user limits, and whether Auto-apply new services is on.
+4. **Check Cowork model templates.** Remove Grok from templates for groups that shouldn't use it, and avoid select-all templates if you want to approve each new model yourself.
+5. **Update the vendor risk register.** Record SpaceXAI, LLC as an AI subprocessor, with its processing locations, audit reports and your transfer basis for each region, before moving past No users.
+6. **Match the groups.** The Entra group allowed to use SpaceXSI should be the same group covered by a capped spending policy, so approval and budget stay in step.
+
+## What This Means for Copilot Evaluations
+
+Reviews CXO's ASCS assessment of Microsoft Copilot for Sales scores it 9.8/10 on Security & Governance (D8). That score reflects controls inside Microsoft's own service boundary. A subprocessor with its own certifications, no EU Data Boundary commitment and an opt-out rollout sits partly outside that boundary, so buyers using the D8 score as evidence for Grok should check the points above separately.
+
+## The Bottom Line
+
+Grok in Copilot is a model choice. The January 21 default turns it into a governance, residency and billing decision that Microsoft makes for you unless you make it first. Until legal, privacy and finance have reviewed it, set SpaceXSI to No users or a capped pilot group, and tie any approval to a spending limit.`,
+    findings: [
+      "On January 21, 2027, eligible Copilot tenants that haven't configured the SpaceXSI setting are switched to All users (MC1595002)",
+      "EU and EFTA tenants stay off by default; GCC, GCC High, DoD and sovereign clouds can't use it",
+      "Opt-outs made under the older independent-processor setting don't carry over to the new subprocessor setting",
+      "Grok is billed in Copilot Credits through usage-based billing; where billing is already active, it becomes available with no further step",
+      "SpaceXSI-run models are excluded from the EU Data Boundary and in-country processing; Microsoft lists SpaceXAI, LLC with processing in eight countries",
+      "Certifications and audit reports are SpaceXSI's own, the models aren't FedRAMP High authorized, and HIPAA BAA coverage is unconfirmed"
+    ],
+    sources: [
+      { title: "Microsoft Learn — SpaceXSI as a subprocessor in Microsoft Online Services (updated Dec 15, 2026)", url: "https://learn.microsoft.com/en-us/copilot/implement/spacexsi-subprocessor" },
+      { title: "Microsoft 365 Message Center — MC1595002: Expanded availability of Grok models through SpaceXSI (Dec 16, 2026)", url: "https://mc.merill.net/message/MC1595002" },
+      { title: "Microsoft Learn — Set up usage-based billing for Copilot Credits", url: "https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup" },
+      { title: "Microsoft — Online Services Subprocessors list (Sept 10, 2026)", url: "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/115f1cb5-7f7b-4a5e-838d-df6d03c84dda" },
+      { title: "TechRepublic — Microsoft 365 Copilot's Grok Access Changes Jan. 21", url: "https://www.techrepublic.com/article/news-microsoft-365-copilot-grok-access-setting/" }
+    ],
+    relatedVendors: ["microsoft-copilot"],
+    relatedArticles: []
   }
 ];
 
