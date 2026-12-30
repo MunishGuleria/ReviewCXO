@@ -139,3 +139,6 @@ replace_text.js
 # lockfile
 package-lock.json
 skills-lock.json
+
+# chart previews
+/scripts/charts/*-preview.png

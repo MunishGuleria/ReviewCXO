@@ -96,6 +96,15 @@ Full methodology: [reviewscxo.com/about/methodology](https://reviewscxo.com/abou
 
 ---
 
+## Publishing Content
+
+Q&A posts and platform profiles are TypeScript data, not CMS entries. To publish, follow **[docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md)**. Copy-ready pieces:
+
+- [docs/templates/question.example.ts](docs/templates/question.example.ts): template for a new Q&A entry
+- [scripts/charts/](scripts/charts/): chart template in the house style, with licence metadata
+
+---
+
 ## Getting Started
 
 ### Prerequisites
