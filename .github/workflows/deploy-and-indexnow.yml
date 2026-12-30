@@ -1,50 +1,108 @@
-name: Submit IndexNow After Vercel Auto-Deploy
+name: Submit changed URLs to IndexNow after Vercel deploy
+
+# Vercel deploys the site through its GitHub App, not through this workflow.
+# When a production deployment goes live, Vercel posts a "success" deployment
+# status to GitHub, which starts this job. It submits only the URLs that changed
+# since the previous production deployment (see scripts/indexnow/changed-urls.mjs).
+# Run it by hand from the Actions tab to resubmit every sitemap URL.
 
 on:
-  push:
-    branches:
-      - main
+  deployment_status:
   workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
 
 jobs:
   indexnow:
-    name: Submit Sitemap URLs to IndexNow (Bing)
+    name: Submit changed URLs to IndexNow (Bing and partners)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production'))
     runs-on: ubuntu-latest
     env:
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || '0e6cf056edeb4ef8b01f66b19eb551c6' }}
       SITE: ${{ secrets.SITE || 'https://www.reviewscxo.com' }}
+      GH_TOKEN: ${{ github.token }}
+      ENV_NAME: ${{ github.event.deployment.environment }}
+      DEPLOY_ID: ${{ github.event.deployment.id }}
+      HEAD_SHA: ${{ github.event.deployment.sha || github.sha }}
     steps:
-      - name: Wait for Vercel auto-deploy & submit sitemap URLs
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the previous production deployment
+        id: base
+        if: github.event_name == 'deployment_status'
         shell: bash
         run: |
-          set -e
-          SITE="${SITE%/}"
-
-          if [ -z "$INDEXNOW_KEY" ]; then
-            echo "::error::INDEXNOW_KEY is not set"
-            exit 1
-          fi
-
-          # Give Vercel's GitHub integration time to finish building and publishing
-          sleep 90
-
-          # Wait up to 10 minutes (40 * 15s) for the IndexNow key file to be served
-          key_ready=false
-          for i in $(seq 1 40); do
-            if [ "$(curl -sL -m 30 "$SITE/$INDEXNOW_KEY.txt")" = "$INDEXNOW_KEY" ]; then
-              key_ready=true
+          set -euo pipefail
+          env_q=$(jq -rn --arg e "$ENV_NAME" '$e|@uri')
+          base=""
+          while read -r id sha; do
+            [ "$id" -lt "$DEPLOY_ID" ] || continue
+            [ "$sha" != "$HEAD_SHA" ] || continue
+            state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" --jq '.[0].state // ""')
+            if [ "$state" = "success" ] && git cat-file -e "$sha^{commit}" 2>/dev/null; then
+              base="$sha"
               break
             fi
-            sleep 15
-          done
+          done < <(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=$env_q&per_page=30" --jq '.[] | "\(.id) \(.sha)"')
+          echo "Previous production deployment: ${base:-none found, submitting all URLs}"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
 
-          if [ "$key_ready" != "true" ]; then
-            echo "::warning::Timed out waiting for $SITE/$INDEXNOW_KEY.txt"
+      - name: Work out changed URLs and submit them
+        shell: bash
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+        run: |
+          set -euo pipefail
+          SITE="${SITE%/}"
+
+          fetch_sitemap() {
+            curl -sfL -m 60 "$SITE/sitemap.xml?ts=$(date +%s)" \
+              | grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##' > sitemap-urls.txt
+          }
+
+          urls="[]"
+          for attempt in 1 2 3 4 5 6; do
+            fetch_sitemap
+            if [ -z "${BASE_SHA:-}" ]; then
+              urls=$(jq -R . sitemap-urls.txt | jq -sc .)
+              break
+            fi
+            set +e
+            out=$(node scripts/indexnow/changed-urls.mjs "$BASE_SHA" "$HEAD_SHA" sitemap-urls.txt)
+            code=$?
+            set -e
+            if [ $code -eq 0 ]; then urls="$out"; break; fi
+            if [ $code -ne 3 ]; then echo "::error::changed-urls.mjs failed ($code)"; exit 1; fi
+            echo "New pages not in the live sitemap yet, retrying in 20 s (attempt $attempt)"
+            sleep 20
+          done
+          if [ "${code:-0}" -eq 3 ]; then
+            echo "::warning::New pages never appeared in the live sitemap; nothing submitted"
+            exit 0
           fi
 
-          urls=$(curl -sL -m 60 "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##' | jq -R . | jq -s .)
+          count=$(echo "$urls" | jq length)
+          echo "$urls" | jq -r '.[]'
+          if [ "$count" -eq 0 ]; then
+            echo "No page changes in this deployment; nothing to submit."
+            exit 0
+          fi
 
-          echo "Submitting $(echo "$urls" | jq length) URLs"
+          if [ "$(curl -sL -m 30 "$SITE/$INDEXNOW_KEY.txt")" != "$INDEXNOW_KEY" ]; then
+            echo "::error::$SITE/$INDEXNOW_KEY.txt does not return the IndexNow key"
+            exit 1
+          fi
 
           body=$(jq -n \
             --arg host "${SITE#https://}" \
@@ -58,8 +116,7 @@ jobs:
             -H 'Content-Type: application/json; charset=utf-8' \
             -d "$body")
 
-          echo "IndexNow response: $code (200 or 202 = accepted)"
-
+          echo "Submitted $count URLs. IndexNow response: $code (200 or 202 = accepted)"
           case "$code" in
             200|202) ;;
             *) echo "::warning::IndexNow returned $code" ;;
